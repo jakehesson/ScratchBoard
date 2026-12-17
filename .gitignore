@@ -1,0 +1,47 @@
+# Agent Studio runtime state
+pipeline/board.json
+pipeline/context-pool.json
+.agent-studio/
+.agent-team/.install-manifest.json
+
+# >>> agent-studio artifacts (managed by doctor) >>>
+# Managed by `agent-studio doctor --gitignore` — edit via Doctor UI or re-run CLI.
+.agent-studio/
+.agent-team/
+.agents/plugins/scratchboard-team/
+pipeline/board.json
+pipeline/board.json.lock
+pipeline/context-pool.json
+pipeline/context-pool.json.lock
+# <<< agent-studio artifacts <<<
+
+# .NET
+bin/
+obj/
+*.user
+*.suo
+TestResults/
+*.trx
+.vs/
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+coverage/
+npm-debug.log*
+
+# SQLite & local data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+
+# Env / Secrets / OS / IDE
+.env
+.env.local
+.env.*.local
+.DS_Store
+Thumbs.db
+*.log
+*.tmp

@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.2" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="9.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\ScratchBoard.Api\ScratchBoard.Api.csproj" />
+    <ProjectReference Include="..\..\src\ScratchBoard.Managers\ScratchBoard.Managers.csproj" />
+    <ProjectReference Include="..\..\src\ScratchBoard.ResourceAccess\ScratchBoard.ResourceAccess.csproj" />
+    <ProjectReference Include="..\..\src\ScratchBoard.Resources\ScratchBoard.Resources.csproj" />
+    <ProjectReference Include="..\..\src\ScratchBoard.Utilities\ScratchBoard.Utilities.csproj" />
+  </ItemGroup>
+
+</Project>

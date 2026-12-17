@@ -1,0 +1,3915 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ScratchBoard v1-idesign — Interactive UI/UX Mockup</title>
+  <style>
+    /* ==========================================================================
+       ScratchBoard v1-idesign Design Tokens & Theme System
+       CSP-Safe: Pure system font stack + inline SVGs, zero external requests.
+       WCAG AA Verified: >= 4.5:1 text contrast, >= 3:1 UI boundary contrast.
+       ========================================================================== */
+    :root {
+      color-scheme: light dark;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+
+      /* Light Theme — Studio Paper & Precision Ink */
+      --bg-stage: #e6ebf1;
+      --bg-canvas: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #f8fafc;
+      --bg-subtle: #edf1f6;
+      --bg-hover: #e5ebf3;
+
+      --text-primary: #111827;      /* ~17.4:1 on white */
+      --text-secondary: #374151;    /* ~10.3:1 on white */
+      --text-muted: #526071;        /* ~6.3:1 on white */
+
+      --border-subtle: #d4dce6;
+      --border-strong: #6b7a8d;     /* ~4.3:1 on white (passes 3:1 WCAG 1.4.11) */
+
+      --accent: #1d4ed8;            /* ~6.7:1 white text / ~6.7:1 on white */
+      --accent-hover: #1e40af;
+      --accent-soft: #e8f0fe;
+      --accent-ink: #1e3a8a;
+
+      --danger: #b91c1c;            /* ~6.4:1 white text */
+      --danger-hover: #991b1b;
+      --danger-soft: #fef2f2;
+      --danger-border: #fca5a5;
+      --danger-ink: #991b1b;
+
+      --status-open-bg: #dbeafe;
+      --status-open-fg: #1e40af;
+      --status-open-bd: #93c5fd;
+
+      --status-progress-bg: #fef3c7;
+      --status-progress-fg: #92400e;
+      --status-progress-bd: #fcd34d;
+
+      --status-done-bg: #d1fae5;
+      --status-done-fg: #065f46;
+      --status-done-bd: #6ee7b7;
+
+      --prio-high-bg: #fee2e2;
+      --prio-high-fg: #991b1b;
+      --prio-high-bd: #fca5a5;
+
+      --prio-med-bg: #ffedd5;
+      --prio-med-fg: #9a3412;
+      --prio-med-bd: #fdba74;
+
+      --prio-low-bg: #f1f5f9;
+      --prio-low-fg: #334155;
+      --prio-low-bd: #cbd5e1;
+
+      --focus-ring: #1d4ed8;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.09);
+      --shadow-device: 0 22px 54px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(15, 23, 42, 0.12);
+
+      --target-size: 32px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+
+      --inspector-width: 420px;
+      --hinge-width: 18px;
+      --bottom-nav-h: 64px;
+    }
+
+    html[data-theme="dark"] {
+      --bg-stage: #080b10;
+      --bg-canvas: #0d1117;
+      --bg-surface: #151b23;
+      --bg-surface-alt: #1a222d;
+      --bg-subtle: #212a36;
+      --bg-hover: #283342;
+
+      --text-primary: #f0f6fc;      /* ~16.1:1 on #151b23 */
+      --text-secondary: #cbd5e1;    /* ~11.3:1 on #151b23 */
+      --text-muted: #93a3b8;        /* ~6.4:1 on #151b23 */
+
+      --border-subtle: #2d3848;
+      --border-strong: #7e8fa6;     /* ~5.1:1 on #151b23 */
+
+      --accent: #2563eb;            /* ~5.1:1 with #ffffff */
+      --accent-hover: #1d4ed8;
+      --accent-soft: #172554;
+      --accent-ink: #93c5fd;
+
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
+      --danger-soft: #3b1216;
+      --danger-border: #7f1d1d;
+      --danger-ink: #fca5a5;
+
+      --status-open-bg: #172554;
+      --status-open-fg: #93c5fd;
+      --status-open-bd: #1d4ed8;
+
+      --status-progress-bg: #451a03;
+      --status-progress-fg: #fcd34d;
+      --status-progress-bd: #92400e;
+
+      --status-done-bg: #052e1c;
+      --status-done-fg: #6ee7b7;
+      --status-done-bd: #047857;
+
+      --prio-high-bg: #450a0a;
+      --prio-high-fg: #fca5a5;
+      --prio-high-bd: #991b1b;
+
+      --prio-med-bg: #431407;
+      --prio-med-fg: #fdba74;
+      --prio-med-bd: #9a3412;
+
+      --prio-low-bg: #1e293b;
+      --prio-low-fg: #cbd5e1;
+      --prio-low-bd: #475569;
+
+      --focus-ring: #93c5fd;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --shadow-device: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+
+    /* Touch Ergonomics: 44px minimum tap targets on coarse pointers & compact/fold presets */
+    @media (pointer: coarse) {
+      :root {
+        --target-size: 44px;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      block-size: 100%;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.45;
+      background: var(--bg-stage);
+      color: var(--text-primary);
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :where(button, input, select, textarea, a, [tabindex]):focus-visible {
+      outline: 2.5px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* Utility: Visually Hidden */
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus {
+      position: fixed;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 0.75rem;
+      z-index: 200;
+      padding: 0.625rem 1rem;
+      border-radius: var(--radius-md);
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ==========================================================================
+       Mockup Inspector Harness Bar (Prototype Controls Only)
+       ========================================================================== */
+    .mockup-outer {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      block-size: 100dvh;
+      min-block-size: 0;
+    }
+
+    .mockup-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 0.45rem max(0.75rem, env(safe-area-inset-right, 0px)) 0.45rem max(0.75rem, env(safe-area-inset-left, 0px));
+      padding-block-start: max(0.45rem, env(safe-area-inset-top, 0px));
+      background: #111827;
+      color: #f9fafb;
+      border-block-end: 1px solid #374151;
+      font-size: 0.78rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      flex-shrink: 0;
+    }
+
+    .mockup-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-pill);
+      background: #1f2937;
+      border: 1px solid #4b5563;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      font-size: 0.69rem;
+      white-space: nowrap;
+      color: #93c5fd;
+    }
+
+    .mockup-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.15rem;
+      background: #1f2937;
+      border: 1px solid #374151;
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+
+    .mockup-group-label {
+      padding-inline: 0.45rem 0.25rem;
+      color: #9ca3af;
+      font-weight: 600;
+      font-size: 0.72rem;
+      white-space: nowrap;
+    }
+
+    .mockup-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      min-block-size: 28px;
+      padding: 0.2rem 0.55rem;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      background: transparent;
+      color: #d1d5db;
+      font-size: 0.75rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .mockup-pill:hover {
+      background: #374151;
+      color: #ffffff;
+    }
+
+    .mockup-pill[aria-pressed="true"] {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #60a5fa;
+      font-weight: 600;
+    }
+
+    .mockup-meta {
+      margin-inline-start: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    .mockup-dim {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #cbd5e1;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       Device Preview Stage (Auto vs Fold Cover vs Fold Open vs Desktop)
+       ========================================================================== */
+    .app-stage {
+      min-block-size: 0;
+      min-inline-size: 0;
+      display: flex;
+      justify-content: safe center;
+      align-items: stretch;
+      overflow: auto;
+      background: var(--bg-stage);
+    }
+
+    .app-stage.is-framed {
+      padding: 1rem;
+      align-items: safe center;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+      inline-size: 100%;
+      block-size: 100%;
+      min-block-size: 0;
+      min-inline-size: 0;
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      overflow: hidden;
+      container: shell / inline-size;
+    }
+
+    /* Simulated Device Bezels when Desktop Reviewer Selects a Preset */
+    .app-shell[data-device-preview="cover"] {
+      inline-size: min(390px, 100%);
+      block-size: min(820px, 100%);
+      border-radius: 26px;
+      border: 6px solid #1f2937;
+      box-shadow: var(--shadow-device);
+      --target-size: 44px;
+    }
+
+    .app-shell[data-device-preview="unfolded"] {
+      inline-size: min(780px, 100%);
+      block-size: min(800px, 100%);
+      border-radius: 20px;
+      border: 6px solid #1f2937;
+      box-shadow: var(--shadow-device);
+      --target-size: 44px;
+    }
+
+    .app-shell[data-device-preview="desktop"] {
+      inline-size: max(1080px, min(1280px, 100%));
+      block-size: 100%;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-device);
+    }
+
+    @media (max-width: 639px) {
+      .app-stage.is-framed {
+        padding: 0;
+        align-items: stretch;
+      }
+      .app-shell[data-device-preview] {
+        inline-size: 100%;
+        block-size: 100%;
+        border-radius: 0;
+        border: 0;
+        box-shadow: none;
+      }
+      .mockup-pill {
+        min-block-size: 36px;
+      }
+    }
+
+    /* ==========================================================================
+       Application Header
+       ========================================================================== */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem max(1rem, env(safe-area-inset-right, 0px)) 0.65rem max(1rem, env(safe-area-inset-left, 0px));
+      background: var(--bg-surface);
+      border-block-end: 1px solid var(--border-subtle);
+      min-inline-size: 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      min-inline-size: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      inline-size: 34px;
+      block-size: 34px;
+      border-radius: 9px;
+      background: var(--accent);
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      min-inline-size: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.05rem, 1rem + 0.35vw, 1.25rem);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+
+    .arch-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.12rem 0.5rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-block-size: var(--target-size);
+      min-inline-size: var(--target-size);
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      transition: background-color 140ms ease, border-color 140ms ease, transform 80ms ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #ffffff;
+    }
+
+    .btn-danger:hover {
+      background: var(--danger-hover);
+      border-color: var(--danger-hover);
+    }
+
+    .btn-danger-outline {
+      background: transparent;
+      border-color: var(--danger-border);
+      color: var(--danger-ink);
+    }
+
+    .btn-danger-outline:hover {
+      background: var(--danger-soft);
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-icon {
+      padding-inline: 0.45rem;
+    }
+
+    .btn-toggletip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: var(--target-size);
+      min-inline-size: var(--target-size);
+      padding: 0;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .btn-toggletip:hover,
+    .btn-toggletip[aria-expanded="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .health-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-block-size: var(--target-size);
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--status-done-bd);
+      background: var(--status-done-bg);
+      color: var(--status-done-fg);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .health-pill.is-error {
+      border-color: var(--danger-border);
+      background: var(--danger-soft);
+      color: var(--danger-ink);
+    }
+
+    .health-dot {
+      inline-size: 8px;
+      block-size: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .kbd-hint {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.08rem 0.36rem;
+      border-radius: 4px;
+      border: 1px solid currentColor;
+      opacity: 0.78;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      line-height: 1.2;
+    }
+
+    /* Hide desktop keyboard hints on touch / narrow / phone & fold presets */
+    @media (pointer: coarse), (max-width: 1020px) {
+      .kbd-hint { display: none !important; }
+    }
+    .app-shell[data-device-preview="cover"] .kbd-hint,
+    .app-shell[data-device-preview="unfolded"] .kbd-hint {
+      display: none !important;
+    }
+
+    /* ==========================================================================
+       Progressive Disclosure: Guide Notes Panel (Hidden by Default)
+       ========================================================================== */
+    .guide-drawer {
+      background: var(--accent-soft);
+      border-block-end: 1px solid var(--accent);
+      padding: 0.75rem 1rem;
+      color: var(--text-primary);
+    }
+
+    .guide-drawer[hidden] {
+      display: none;
+    }
+
+    .guide-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-block-end: 0.5rem;
+    }
+
+    .guide-drawer-title {
+      margin: 0;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--accent-ink);
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.625rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .guide-card {
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8125rem;
+    }
+
+    .guide-card strong {
+      display: block;
+      margin-block-end: 0.2rem;
+      color: var(--text-primary);
+    }
+
+    .guide-card p {
+      margin: 0;
+      color: var(--text-secondary);
+      text-wrap: pretty;
+    }
+
+    .section-toggletip {
+      margin-block-start: 0.4rem;
+      padding: 0.5rem 0.7rem;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--text-primary);
+      font-size: 0.8125rem;
+    }
+
+    .section-toggletip[hidden] {
+      display: none;
+    }
+
+    /* ==========================================================================
+       Error / ProblemDetails Recovery Banner
+       ========================================================================== */
+    .error-banner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.75rem 1rem;
+      background: var(--danger-soft);
+      border-block-end: 1px solid var(--danger-border);
+      color: var(--danger-ink);
+      flex-wrap: wrap;
+    }
+
+    .error-banner[hidden] {
+      display: none;
+    }
+
+    .error-banner-body {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.625rem;
+      min-inline-size: 0;
+      flex: 1 1 260px;
+    }
+
+    .error-banner-title {
+      margin: 0 0 0.15rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .error-banner-detail {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--text-primary);
+    }
+
+    .error-banner-code {
+      display: inline-block;
+      margin-block-start: 0.25rem;
+      padding: 0.12rem 0.45rem;
+      border-radius: 4px;
+      background: var(--bg-surface);
+      border: 1px solid var(--danger-border);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--danger-ink);
+    }
+
+    .error-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       Three-Tier Responsive Workspace Layout
+       ========================================================================== */
+    .workspace-grid {
+      display: grid;
+      min-block-size: 0;
+      min-inline-size: 0;
+      grid-template-columns: 248px minmax(300px, 1fr) 12px minmax(330px, var(--inspector-width));
+      grid-template-areas: "sidebar feed resizer editor";
+      background: var(--bg-canvas);
+    }
+
+    .filter-sidebar {
+      grid-area: sidebar;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1rem;
+      background: var(--bg-surface-alt);
+      border-inline-end: 1px solid var(--border-subtle);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      min-block-size: 0;
+      min-inline-size: 0;
+    }
+
+    .feed-pane {
+      grid-area: feed;
+      display: flex;
+      flex-direction: column;
+      min-block-size: 0;
+      min-inline-size: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-gutter: stable;
+      padding: 1rem;
+      gap: 0.85rem;
+      container: feed / inline-size;
+    }
+
+    .pane-resizer {
+      grid-area: resizer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-canvas);
+      border-inline: 1px solid var(--border-subtle);
+      cursor: col-resize;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .pane-resizer:hover,
+    .pane-resizer:focus-visible,
+    .pane-resizer.is-dragging {
+      background: var(--accent-soft);
+    }
+
+    .grip-pill {
+      inline-size: 4px;
+      block-size: 42px;
+      border-radius: var(--radius-pill);
+      background: var(--border-strong);
+      transition: background-color 140ms ease, block-size 140ms ease;
+    }
+
+    .pane-resizer:hover .grip-pill,
+    .pane-resizer:focus-visible .grip-pill,
+    .pane-resizer.is-dragging .grip-pill {
+      background: var(--accent);
+      block-size: 56px;
+    }
+
+    .editor-pane {
+      grid-area: editor;
+      display: flex;
+      flex-direction: column;
+      min-block-size: 0;
+      min-inline-size: 0;
+      background: var(--bg-surface);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-gutter: stable;
+      scroll-padding-top: 4rem;
+      scroll-padding-bottom: 5rem;
+      container: editor / inline-size;
+    }
+
+    /* Mobile Bottom Segmented Nav (Hidden on Unfolded & Desktop) */
+    .mobile-bottom-nav {
+      display: none;
+    }
+
+    /* Compact Filter Chip Strip inside Feed (Hidden when Sidebar visible on Desktop) */
+    .compact-filter-strip {
+      display: none;
+    }
+
+    .mobile-back-btn {
+      display: none;
+    }
+
+    /* --- Tier 2: Galaxy Z Fold 7 Open / Unfolded (640px – 1020px) --- */
+    @media (min-width: 640px) and (max-width: 1020px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr) var(--hinge-width) minmax(0, 1fr);
+        grid-template-areas: "feed resizer editor";
+      }
+      .filter-sidebar { display: none; }
+      .compact-filter-strip { display: flex; }
+      .pane-resizer {
+        cursor: default;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+          to bottom,
+          var(--bg-subtle),
+          var(--bg-subtle) 6px,
+          var(--border-subtle) 6px,
+          var(--border-subtle) 7px
+        );
+      }
+      .grip-pill { opacity: 0.55; }
+      .desktop-only-sort { display: none; }
+      .feed-pane, .editor-pane {
+        scroll-padding-bottom: 1rem;
+      }
+    }
+
+    /* Hardware Foldable Dual-Screen Hinge / Crease Alignment */
+    @media (horizontal-viewport-segments: 2) {
+      .workspace-grid {
+        grid-template-columns:
+          env(viewport-segment-width 0 0, 1fr)
+          calc(env(viewport-segment-left 1 0, 50%) - env(viewport-segment-right 0 0, 50%))
+          env(viewport-segment-width 1 0, 1fr);
+        grid-template-areas: "feed resizer editor";
+      }
+      .filter-sidebar { display: none; }
+      .compact-filter-strip { display: flex; }
+      .pane-resizer {
+        pointer-events: none;
+        background: var(--bg-subtle);
+      }
+    }
+
+    /* --- Tier 1: Galaxy Z Fold 7 Closed Cover / Compact Mobile (< 640px) --- */
+    @media (max-width: 639px) {
+      .workspace-grid {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "feed";
+      }
+      .filter-sidebar,
+      .pane-resizer,
+      .desktop-only-sort {
+        display: none;
+      }
+      .compact-filter-strip {
+        display: flex;
+      }
+      .app-shell[data-mobile-view="board"] .editor-pane {
+        display: none;
+      }
+      .app-shell[data-mobile-view="editor"] .feed-pane {
+        display: none;
+      }
+      .app-shell[data-mobile-view="editor"] .workspace-grid {
+        grid-template-areas: "editor";
+      }
+      .mobile-back-btn {
+        display: inline-flex;
+      }
+      .mobile-bottom-nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+        padding: 0.5rem max(0.75rem, env(safe-area-inset-right, 0px)) max(0.5rem, env(safe-area-inset-bottom, 0px)) max(0.75rem, env(safe-area-inset-left, 0px));
+        background: var(--bg-surface);
+        border-block-start: 1px solid var(--border-subtle);
+        z-index: 15;
+      }
+      .feed-pane, .editor-pane {
+        padding: 0.75rem;
+        scroll-padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 1rem);
+      }
+      .editor-pane {
+        padding: 0;
+      }
+      .arch-tag {
+        display: none;
+      }
+    }
+
+    /* Device Preview Overrides so Desktop Reviewers Can Inspect Exact Tiers */
+    .app-shell[data-device-preview="cover"] .workspace-grid {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "feed";
+    }
+    .app-shell[data-device-preview="cover"] .filter-sidebar,
+    .app-shell[data-device-preview="cover"] .pane-resizer,
+    .app-shell[data-device-preview="cover"] .desktop-only-sort {
+      display: none;
+    }
+    .app-shell[data-device-preview="cover"] .compact-filter-strip {
+      display: flex;
+    }
+    .app-shell[data-device-preview="cover"][data-mobile-view="board"] .editor-pane {
+      display: none;
+    }
+    .app-shell[data-device-preview="cover"][data-mobile-view="editor"] .feed-pane {
+      display: none;
+    }
+    .app-shell[data-device-preview="cover"][data-mobile-view="editor"] .workspace-grid {
+      grid-template-areas: "editor";
+    }
+    .app-shell[data-device-preview="cover"] .mobile-back-btn {
+      display: inline-flex;
+    }
+    .app-shell[data-device-preview="cover"] .mobile-bottom-nav {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem max(0.6rem, env(safe-area-inset-bottom, 0px));
+      background: var(--bg-surface);
+      border-block-start: 1px solid var(--border-subtle);
+    }
+    .app-shell[data-device-preview="cover"] .feed-pane {
+      padding: 0.75rem;
+      scroll-padding-bottom: calc(var(--bottom-nav-h) + 1rem);
+    }
+    .app-shell[data-device-preview="cover"] .arch-tag {
+      display: none;
+    }
+
+    .app-shell[data-device-preview="unfolded"] .workspace-grid {
+      grid-template-columns: minmax(0, 1fr) var(--hinge-width) minmax(0, 1fr);
+      grid-template-areas: "feed resizer editor";
+    }
+    .app-shell[data-device-preview="unfolded"] .filter-sidebar,
+    .app-shell[data-device-preview="unfolded"] .mobile-bottom-nav,
+    .app-shell[data-device-preview="unfolded"] .mobile-back-btn,
+    .app-shell[data-device-preview="unfolded"] .desktop-only-sort {
+      display: none;
+    }
+    .app-shell[data-device-preview="unfolded"] .compact-filter-strip {
+      display: flex;
+    }
+    .app-shell[data-device-preview="unfolded"] .editor-pane,
+    .app-shell[data-device-preview="unfolded"] .feed-pane {
+      display: flex;
+    }
+    .app-shell[data-device-preview="unfolded"] .pane-resizer {
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        var(--bg-subtle),
+        var(--bg-subtle) 6px,
+        var(--border-subtle) 6px,
+        var(--border-subtle) 7px
+      );
+      position: relative;
+    }
+    .app-shell[data-device-preview="unfolded"] .grip-pill {
+      opacity: 0.5;
+    }
+
+    .app-shell[data-device-preview="desktop"] .workspace-grid {
+      grid-template-columns: 248px minmax(300px, 1fr) 12px minmax(330px, var(--inspector-width));
+      grid-template-areas: "sidebar feed resizer editor";
+    }
+    .app-shell[data-device-preview="desktop"] .filter-sidebar,
+    .app-shell[data-device-preview="desktop"] .editor-pane,
+    .app-shell[data-device-preview="desktop"] .feed-pane,
+    .app-shell[data-device-preview="desktop"] .pane-resizer {
+      display: flex;
+    }
+    .app-shell[data-device-preview="desktop"] .filter-sidebar {
+      flex-direction: column;
+    }
+    .app-shell[data-device-preview="desktop"] .desktop-only-sort {
+      display: inline-flex;
+    }
+    .app-shell[data-device-preview="desktop"] .compact-filter-strip,
+    .app-shell[data-device-preview="desktop"] .mobile-bottom-nav,
+    .app-shell[data-device-preview="desktop"] .mobile-back-btn {
+      display: none;
+    }
+    .app-shell[data-device-preview="desktop"] .pane-resizer {
+      pointer-events: auto;
+      cursor: col-resize;
+      background: var(--bg-canvas);
+    }
+    .app-shell[data-device-preview="desktop"] .grip-pill {
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       Sidebar Navigation & Filters (Desktop)
+       ========================================================================== */
+    .sidebar-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .sidebar-heading {
+      margin: 0;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-filter-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      inline-size: 100%;
+      min-block-size: var(--target-size);
+      padding: 0.4rem 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      border-inline-start: 3px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-align: start;
+    }
+
+    .nav-filter-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .nav-filter-btn[aria-current="true"],
+    .nav-filter-btn[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--border-subtle);
+      border-inline-start: 3px solid var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+    }
+
+    .nav-label-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-inline-size: 0;
+    }
+
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 24px;
+      padding: 0.08rem 0.45rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .sidebar-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      min-block-size: var(--target-size);
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .filter-chip:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .filter-chip[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .sidebar-footer {
+      margin-block-start: auto;
+      padding-block-start: 0.75rem;
+      border-block-start: 1px solid var(--border-subtle);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .sidebar-footer code {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      overflow-wrap: anywhere;
+    }
+
+    /* ==========================================================================
+       KPI Strip with @container queries (4-col -> 2x2 when pane < 460px)
+       ========================================================================== */
+    .kpi-strip-wrap {
+      container: kpi-strip / inline-size;
+      flex-shrink: 0;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.55rem;
+    }
+
+    @container kpi-strip (inline-size < 460px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-sm);
+      text-align: start;
+      min-inline-size: 0;
+    }
+
+    .kpi-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .kpi-card[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .kpi-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem;
+    }
+
+    .kpi-value {
+      font-size: clamp(1.25rem, 1.05rem + 0.8cqi, 1.65rem);
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .kpi-sub {
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .kpi-urgent {
+      color: var(--prio-high-fg);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       Search, Sort & Horizontally Scrollable Filter Strip
+       ========================================================================== */
+    .feed-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      flex: 1 1 200px;
+      min-inline-size: 0;
+    }
+
+    .search-icon {
+      position: absolute;
+      inset-inline-start: 0.65rem;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      inline-size: 100%;
+      min-block-size: var(--target-size);
+      padding: 0.4rem 2.2rem 0.4rem 2.15rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+    }
+
+    .search-clear {
+      position: absolute;
+      inset-inline-end: 0.2rem;
+      min-block-size: 28px;
+      min-inline-size: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .search-clear:hover {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+
+    .search-clear[hidden] {
+      display: none;
+    }
+
+    .sort-select {
+      min-block-size: var(--target-size);
+      padding: 0.35rem 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+
+    .compact-filter-strip {
+      align-items: center;
+      gap: 0.4rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-block: 0.1rem;
+      scroll-snap-type: x proximity;
+    }
+
+    .compact-filter-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .active-filters-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       Item Feed List & Cards
+       ========================================================================== */
+    .item-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .item-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 0.75rem;
+      align-items: start;
+      padding: 0.75rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-inline-start: 3px solid transparent;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 120ms ease, background-color 120ms ease;
+    }
+
+    .item-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .item-card.is-selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      border-inline-start: 4px solid var(--accent);
+    }
+
+    .item-card.is-done .item-card-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .toggle-check {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      inline-size: 28px;
+      block-size: 28px;
+      min-inline-size: 28px;
+      min-block-size: 28px;
+      margin-block-start: 0.05rem;
+      padding: 0;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: transparent;
+      flex-shrink: 0;
+    }
+
+    /* Expand touch hit target to 44x44px (28 + 2*8) without overlapping adjacent button across 12px gap */
+    @media (pointer: coarse) {
+      .toggle-check::after {
+        content: "";
+        position: absolute;
+        inset: -8px;
+      }
+    }
+    .app-shell[data-device-preview="cover"] .toggle-check::after,
+    .app-shell[data-device-preview="unfolded"] .toggle-check::after {
+      content: "";
+      position: absolute;
+      inset: -8px;
+    }
+
+    .toggle-check:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .toggle-check[aria-pressed="true"] {
+      background: var(--status-done-fg);
+      border-color: var(--status-done-fg);
+      color: #ffffff;
+    }
+
+    .item-select-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      inline-size: 100%;
+      min-inline-size: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      text-align: start;
+      color: inherit;
+    }
+
+    .item-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.5rem;
+      min-inline-size: 0;
+    }
+
+    .item-card-title {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+
+    .item-card-desc {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      line-clamp: 2;
+      overflow: hidden;
+    }
+
+    .item-card-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-block-start: 0.15rem;
+    }
+
+    /* Status & Priority Badges (Always Icon + Text, WCAG 1.4.1) */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.12rem 0.48rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      font-size: 0.72rem;
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .badge-status-open {
+      background: var(--status-open-bg);
+      color: var(--status-open-fg);
+      border-color: var(--status-open-bd);
+    }
+
+    .badge-status-in_progress {
+      background: var(--status-progress-bg);
+      color: var(--status-progress-fg);
+      border-color: var(--status-progress-bd);
+    }
+
+    .badge-status-done {
+      background: var(--status-done-bg);
+      color: var(--status-done-fg);
+      border-color: var(--status-done-bd);
+    }
+
+    .badge-prio-high {
+      background: var(--prio-high-bg);
+      color: var(--prio-high-fg);
+      border-color: var(--prio-high-bd);
+    }
+
+    .badge-prio-medium {
+      background: var(--prio-med-bg);
+      color: var(--prio-med-fg);
+      border-color: var(--prio-med-bd);
+    }
+
+    .badge-prio-low {
+      background: var(--prio-low-bg);
+      color: var(--prio-low-fg);
+      border-color: var(--prio-low-bd);
+    }
+
+    .badge-category {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border-color: var(--border-subtle);
+      font-weight: 600;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--text-secondary);
+    }
+
+    .item-time {
+      margin-inline-start: auto;
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       Empty State (Zero Items / Filtered Empty)
+       ========================================================================== */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2.25rem 1.25rem;
+      border-radius: var(--radius-lg);
+      border: 1.5px dashed var(--border-strong);
+      background: var(--bg-surface);
+      gap: 0.65rem;
+    }
+
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    .empty-state h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .empty-state p {
+      margin: 0;
+      max-inline-size: 36ch;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      text-wrap: pretty;
+    }
+
+    .empty-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-block-start: 0.35rem;
+    }
+
+    /* ==========================================================================
+       Skeleton Loading Pattern (Modern Web Guidance)
+       ========================================================================== */
+    .skeleton[hidden] {
+      display: none !important;
+    }
+
+    .skeleton[aria-busy="true"] {
+      --skeleton-tone: color-mix(in oklab, var(--bg-surface) 84%, var(--text-primary) 16%);
+      --skeleton-highlight: color-mix(in oklab, var(--bg-surface) 94%, var(--text-primary) 6%);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .skel-card {
+      padding: 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .skel-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .skel-circle {
+      inline-size: 22px;
+      block-size: 22px;
+      border-radius: 50%;
+      background-color: var(--skeleton-tone);
+      flex-shrink: 0;
+    }
+
+    .skel-bar {
+      block-size: 0.9rem;
+      border-radius: 5px;
+      background-color: var(--skeleton-tone);
+    }
+
+    .skel-bar.title { inline-size: 68%; block-size: 1.05rem; }
+    .skel-bar.line1 { inline-size: 94%; }
+    .skel-bar.line2 { inline-size: 62%; }
+
+    .skel-chip {
+      inline-size: 64px;
+      block-size: 22px;
+      border-radius: var(--radius-pill);
+      background-color: var(--skeleton-tone);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      @keyframes skel-shimmer {
+        0% { background-position: 150% 0; }
+        100% { background-position: -150% 0; }
+      }
+      .skeleton[aria-busy="true"] :is(.skel-circle, .skel-bar, .skel-chip) {
+        background-image: linear-gradient(
+          110deg,
+          transparent 20%,
+          var(--skeleton-highlight) 48%,
+          transparent 75%
+        );
+        background-size: 220% 100%;
+        background-attachment: fixed;
+        animation: skel-shimmer 1.8s linear infinite;
+      }
+    }
+
+    /* ==========================================================================
+       Right Inspector / Editor Panel
+       ========================================================================== */
+    .editor-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      border-block-end: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      flex-wrap: wrap;
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 5;
+    }
+
+    .editor-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-inline-size: 0;
+    }
+
+    .editor-heading {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .editor-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      padding: 1rem;
+      flex: 1 1 auto;
+    }
+
+    .status-segment {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.35rem;
+      padding: 0.25rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .seg-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-block-size: var(--target-size);
+      padding: 0.35rem 0.5rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .seg-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-surface);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--bg-surface);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    @container editor (inline-size < 340px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      min-inline-size: 0;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .char-count {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .field-hint {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+    }
+
+    .field-input,
+    .field-select,
+    .field-textarea {
+      inline-size: 100%;
+      min-block-size: var(--target-size);
+      padding: 0.45rem 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.9rem;
+    }
+
+    .field-textarea {
+      resize: vertical;
+      min-block-size: 108px;
+      line-height: 1.5;
+    }
+
+    /* Post-Interaction Validation (:user-invalid + JS fallback synced aria-invalid) */
+    :is(.field-input, .field-select, .field-textarea):is(:user-invalid, .user-invalid-fallback, [aria-invalid="true"]) {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .error-msg {
+      display: none;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--danger-ink);
+      margin-block-start: 0.15rem;
+    }
+
+    .error-msg.is-visible,
+    :is(.field-input, .field-select, .field-textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg {
+      display: flex;
+    }
+
+    /* Tag Editor */
+    .tag-input-row {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .tag-chips-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-block-start: 0.3rem;
+    }
+
+    .tag-chip-edit {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.15rem 0.25rem 0.15rem 0.5rem;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-primary);
+    }
+
+    .tag-remove-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 24px;
+      min-block-size: 24px;
+      padding: 0;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .tag-remove-btn:hover {
+      background: var(--danger-soft);
+      color: var(--danger-ink);
+    }
+
+    /* Metadata Audit List */
+    .meta-dl {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.5rem 0.75rem;
+      margin: 0;
+      padding: 0.7rem 0.8rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.77rem;
+    }
+
+    .meta-dl dt {
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .meta-dl dd {
+      margin: 0.1rem 0 0;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+      overflow-wrap: anywhere;
+    }
+
+    .editor-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      border-block-start: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      flex-wrap: wrap;
+      position: sticky;
+      inset-block-end: 0;
+      z-index: 4;
+    }
+
+    .editor-footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* Mobile Bottom Navigation Buttons */
+    .mobile-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-block-size: 44px;
+      padding: 0.4rem 0.75rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      border-block-end: 3px solid transparent;
+      background: var(--bg-surface-alt);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .mobile-nav-btn[aria-current="page"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      border-block-end: 3px solid var(--accent);
+      color: var(--accent-ink);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       Native <dialog> Modals & Mobile Bottom Sheet
+       ========================================================================== */
+    dialog {
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-md);
+      inline-size: min(440px, calc(100vw - 2rem));
+      max-block-size: calc(100dvh - 2rem);
+    }
+
+    dialog:modal {
+      overscroll-behavior: contain;
+    }
+
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.58);
+      overflow: hidden;
+      overscroll-behavior: contain;
+    }
+
+    .dialog-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      padding: 1.25rem;
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .dialog-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-block-start: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    /* Mobile Bottom Sheet Variant for Compact Filters & Sort */
+    dialog.bottom-sheet {
+      margin: auto 0 0 0;
+      inline-size: 100%;
+      max-inline-size: 100%;
+      border-radius: 18px 18px 0 0;
+      border-inline: 0;
+      border-block-end: 0;
+      padding-block-end: env(safe-area-inset-bottom, 0px);
+    }
+
+    @media (min-width: 640px) {
+      dialog.bottom-sheet {
+        margin: auto;
+        inline-size: min(480px, calc(100vw - 2rem));
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border-strong);
+      }
+      body:has(.app-shell[data-device-preview="cover"]) dialog.bottom-sheet {
+        margin: auto auto 0 auto;
+        inline-size: min(390px, 100vw);
+        border-radius: 18px 18px 0 0;
+        border-inline: 0;
+        border-block-end: 0;
+        padding-block-end: max(0.75rem, env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    .sheet-handle {
+      inline-size: 40px;
+      block-size: 4px;
+      border-radius: var(--radius-pill);
+      background: var(--border-strong);
+      margin: 0.6rem auto 0;
+    }
+
+    /* ==========================================================================
+       Toast Notification Region
+       ========================================================================== */
+    .toast-region {
+      position: fixed;
+      inset-block-end: max(1rem, calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px)));
+      inset-inline-end: max(1rem, env(safe-area-inset-right, 0px));
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      max-inline-size: min(360px, calc(100vw - 2rem));
+      pointer-events: none;
+    }
+
+    .toast-card {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: #111827;
+      color: #f9fafb;
+      border: 1px solid #374151;
+      box-shadow: var(--shadow-md);
+      font-size: 0.85rem;
+    }
+
+    .toast-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-inline-size: 28px;
+      min-block-size: 28px;
+      border: 0;
+      border-radius: 4px;
+      background: transparent;
+      color: #d1d5db;
+      font-weight: 700;
+    }
+
+    .toast-close:hover {
+      background: #374151;
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       Reduced Motion & Forced Colors Mode (High Contrast)
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .item-card.is-selected {
+        border: 2px solid Highlight;
+        outline: 1px solid Highlight;
+      }
+      .nav-filter-btn[aria-current="true"],
+      .nav-filter-btn[aria-pressed="true"],
+      .mobile-nav-btn[aria-current="page"],
+      .filter-chip[aria-pressed="true"],
+      .seg-btn[aria-pressed="true"] {
+        border: 2px solid Highlight;
+        outline: 1px solid Highlight;
+      }
+      .badge, .tag-pill, .kpi-card, .btn, .health-pill {
+        border: 1px solid ButtonText;
+      }
+      .skeleton[aria-busy="true"] {
+        --skeleton-tone: GrayText;
+        --skeleton-highlight: GrayText;
+      }
+      .skeleton[aria-busy="true"] :is(.skel-circle, .skel-bar, .skel-chip) {
+        forced-color-adjust: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mockup-outer">
+    <!-- Prototype Inspector Controls (Mockup Harness Only) -->
+    <header class="mockup-bar" aria-label="Mockup preview controls">
+      <span class="mockup-badge">Mockup · S1-02</span>
+
+      <div class="mockup-group" role="group" aria-label="UI state preview">
+        <span class="mockup-group-label">State</span>
+        <button type="button" class="mockup-pill" data-state-btn="populated" aria-pressed="true">Populated</button>
+        <button type="button" class="mockup-pill" data-state-btn="loading" aria-pressed="false">Loading</button>
+        <button type="button" class="mockup-pill" data-state-btn="empty" aria-pressed="false">Empty</button>
+        <button type="button" class="mockup-pill" data-state-btn="error" aria-pressed="false">Error</button>
+      </div>
+
+      <div class="mockup-group" role="group" aria-label="Device viewport preset">
+        <span class="mockup-group-label">Viewport</span>
+        <button type="button" class="mockup-pill" data-device-btn="auto" aria-pressed="true">Auto</button>
+        <button type="button" class="mockup-pill" data-device-btn="cover" aria-pressed="false">Fold Cover (390px)</button>
+        <button type="button" class="mockup-pill" data-device-btn="unfolded" aria-pressed="false">Fold Open (780px)</button>
+        <button type="button" class="mockup-pill" data-device-btn="desktop" aria-pressed="false">Desktop (1280px)</button>
+      </div>
+
+      <div class="mockup-meta">
+        <button type="button" class="mockup-pill" id="theme-toggle-btn" aria-pressed="false">Dark Theme</button>
+        <span class="mockup-dim" id="viewport-readout">Auto · Responsive</span>
+      </div>
+    </header>
+
+    <!-- Device / Workspace Stage -->
+    <div class="app-stage" id="app-stage">
+      <div class="app-shell" id="app-shell" data-device-preview="auto" data-mobile-view="board">
+        <a href="#main-feed" class="skip-link visually-hidden">Skip to ScratchBoard items</a>
+
+        <!-- Centralized Live Announcement Regions -->
+        <p id="loading-status" class="visually-hidden" role="status"></p>
+        <div id="live-polite" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+        <div id="live-assertive" class="visually-hidden" aria-live="assertive" aria-atomic="true"></div>
+
+        <!-- Application Header -->
+        <header class="app-header">
+          <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="3" width="16" height="18" rx="3"></rect>
+                <path d="M8 8h8M8 12h6M8 16h4"></path>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <h1 class="brand-title">ScratchBoard</h1>
+              <span class="arch-tag">v1-idesign</span>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <button type="button" class="health-pill" id="health-status-btn" title="API & SQLite status">
+              <span class="health-dot" aria-hidden="true"></span>
+              <span id="health-label">API Healthy</span>
+            </button>
+
+            <button type="button" class="btn btn-ghost" id="guide-toggle-btn" aria-expanded="false" aria-controls="guide-notes-panel">
+              <span aria-hidden="true">?</span>
+              <span>Guide Notes</span>
+            </button>
+
+            <button type="button" class="btn btn-primary" id="new-item-btn">
+              <span aria-hidden="true">+</span>
+              <span>New Item</span>
+              <kbd class="kbd-hint">N</kbd>
+            </button>
+          </div>
+        </header>
+
+        <!-- Progressive Disclosure Guide Drawer (Hidden by Default) -->
+        <section class="guide-drawer" id="guide-notes-panel" aria-label="Workspace design and usage notes" hidden>
+          <div class="guide-drawer-head">
+            <h2 class="guide-drawer-title">ScratchBoard v1-idesign — Ergonomics &amp; Contract Notes</h2>
+            <button type="button" class="btn btn-ghost" id="guide-close-btn" aria-label="Close guide notes">Close</button>
+          </div>
+          <ul class="guide-grid">
+            <li class="guide-card">
+              <strong>3-Tier Foldable &amp; Desktop</strong>
+              <p>&lt;640px uses single-screen 100dvh tabs + bottom sheet; 640–1020px splits 1fr/1fr across horizontal viewport segments; &ge;1021px shows 3-col studio.</p>
+            </li>
+            <li class="guide-card">
+              <strong>Canonical DTO Constraints</strong>
+              <p>Title 1–120 chars, Description &le;2000, Category &le;32, max 10 Tags (1–24 chars). Optimistic concurrency tracked via integer <code>version</code>.</p>
+            </li>
+            <li class="guide-card">
+              <strong>Desktop Keyboard Shortcuts</strong>
+              <p><kbd>N</kbd> New item · <kbd>/</kbd> Focus search · <kbd>&uarr;</kbd>/<kbd>&darr;</kbd> Move selection · <kbd>Esc</kbd> Close dialog.</p>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Error / Optimistic Conflict Recovery Banner -->
+        <div class="error-banner" id="error-banner" role="alert" hidden>
+          <div class="error-banner-body">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="flex-shrink:0;margin-top:2px">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <div>
+              <h2 class="error-banner-title" id="error-banner-title">Unable to sync ScratchBoard items</h2>
+              <p class="error-banner-detail" id="error-banner-detail">SQLite storage health check returned an unavailable response. Local edits were preserved.</p>
+              <code class="error-banner-code" id="error-banner-code">HTTP 503 Service Unavailable · /api/items · SQLite busy/unreachable</code>
+            </div>
+          </div>
+          <div class="error-banner-actions">
+            <button type="button" class="btn btn-primary" id="retry-sync-btn">Retry Sync</button>
+            <button type="button" class="btn" id="sim-conflict-btn">Preview 409 Conflict</button>
+          </div>
+        </div>
+
+        <!-- Main Workspace Grid -->
+        <div class="workspace-grid" id="workspace-grid">
+          <!-- Desktop Left Filter Sidebar -->
+          <aside class="filter-sidebar" aria-label="Workspace filters">
+            <div class="sidebar-section">
+              <div class="sidebar-head">
+                <h2 class="sidebar-heading">Status</h2>
+                <button type="button" class="btn-toggletip" aria-expanded="false" aria-controls="tip-filters" aria-label="Filter behavior help">?</button>
+              </div>
+              <div class="section-toggletip" id="tip-filters" hidden>
+                Filters map directly to <code>GET /api/items?status=&amp;priority=&amp;category=&amp;q=&amp;sort=</code>.
+              </div>
+              <ul class="nav-list" id="sidebar-status-list"></ul>
+            </div>
+
+            <div class="sidebar-section">
+              <h2 class="sidebar-heading">Priority</h2>
+              <div class="sidebar-chips" id="sidebar-priority-chips" role="group" aria-label="Filter by priority"></div>
+            </div>
+
+            <div class="sidebar-section">
+              <h2 class="sidebar-heading">Category</h2>
+              <div class="sidebar-chips" id="sidebar-category-chips" role="group" aria-label="Filter by category"></div>
+            </div>
+
+            <div class="sidebar-footer">
+              <div><strong>Storage:</strong> SQLite WAL · <code>/app/data</code></div>
+              <div><strong>Proxy:</strong> Nginx <code>/api/</code> &rarr; .NET</div>
+            </div>
+          </aside>
+
+          <!-- Center Feed & KPI Pane -->
+          <main class="feed-pane" id="main-feed" tabindex="-1" aria-label="ScratchBoard item list">
+            <!-- Container-Query KPI Strip -->
+            <section class="kpi-strip-wrap" aria-label="Board summary metrics">
+              <div class="kpi-grid" id="kpi-grid"></div>
+            </section>
+
+            <!-- Search, Compact Scroll Chips & Sort Toolbar -->
+            <section class="feed-toolbar" aria-label="Search and filter controls">
+              <div class="search-row">
+                <div class="search-box">
+                  <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                  </svg>
+                  <label for="search-input" class="visually-hidden">Search items by title, description, category, or tags</label>
+                  <input
+                    id="search-input"
+                    class="search-input"
+                    type="search"
+                    maxlength="100"
+                    placeholder="Search title, notes, category, tags…"
+                    autocomplete="off"
+                  >
+                  <button type="button" class="search-clear" id="search-clear-btn" aria-label="Clear search" hidden>&times;</button>
+                </div>
+
+                <label for="sort-select" class="visually-hidden">Sort items</label>
+                <select id="sort-select" class="sort-select desktop-only-sort" aria-label="Sort items">
+                  <option value="updated_desc">Updated (Newest)</option>
+                  <option value="created_desc">Created (Newest)</option>
+                  <option value="priority_desc">Priority (High &rarr; Low)</option>
+                  <option value="status_asc">Status (Open &rarr; Done)</option>
+                  <option value="title_asc">Title (A &ndash; Z)</option>
+                </select>
+              </div>
+
+              <!-- Horizontally Scrollable Compact/Unfolded Strip + Bottom Sheet Trigger -->
+              <div class="compact-filter-strip" id="compact-filter-strip" role="region" aria-label="Quick status filters">
+                <div id="compact-status-chips" style="display:inline-flex;gap:0.35rem;align-items:center;"></div>
+                <button type="button" class="filter-chip" id="open-filter-sheet-btn" aria-haspopup="dialog">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <line x1="4" y1="6" x2="20" y2="6"></line>
+                    <line x1="7" y1="12" x2="17" y2="12"></line>
+                    <line x1="10" y1="18" x2="14" y2="18"></line>
+                  </svg>
+                  <span id="sheet-trigger-label">Filters &amp; Sort</span>
+                </button>
+              </div>
+
+              <div class="active-filters-bar" id="active-filters-bar">
+                <span id="results-summary">Showing 7 of 7 items</span>
+                <button type="button" class="btn btn-ghost" id="clear-filters-btn" style="min-block-size:28px;padding:0.15rem 0.5rem;font-size:0.78rem;" hidden>Clear filters</button>
+              </div>
+            </section>
+
+            <!-- Loading Skeleton (aria-busy + inert + aria-hidden) -->
+            <section class="skeleton" id="feed-skeleton" aria-busy="true" inert aria-hidden="true" hidden>
+              <div class="skel-card"><div class="skel-row"><div class="skel-circle"></div><div class="skel-bar title"></div></div><div class="skel-bar line1"></div><div class="skel-bar line2"></div><div class="skel-row"><div class="skel-chip"></div><div class="skel-chip"></div></div></div>
+              <div class="skel-card"><div class="skel-row"><div class="skel-circle"></div><div class="skel-bar title" style="inline-size:54%"></div></div><div class="skel-bar line1"></div><div class="skel-bar line2" style="inline-size:48%"></div><div class="skel-row"><div class="skel-chip"></div><div class="skel-chip"></div></div></div>
+              <div class="skel-card"><div class="skel-row"><div class="skel-circle"></div><div class="skel-bar title" style="inline-size:76%"></div></div><div class="skel-bar line1"></div><div class="skel-bar line2" style="inline-size:70%"></div><div class="skel-row"><div class="skel-chip"></div><div class="skel-chip"></div></div></div>
+              <div class="skel-card"><div class="skel-row"><div class="skel-circle"></div><div class="skel-bar title" style="inline-size:60%"></div></div><div class="skel-bar line1"></div><div class="skel-bar line2" style="inline-size:42%"></div><div class="skel-row"><div class="skel-chip"></div></div></div>
+            </section>
+
+            <!-- Empty State (Database Empty OR No Filter Matches) -->
+            <section class="empty-state" id="empty-state" hidden>
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="color:var(--accent)">
+                <rect x="4" y="3" width="16" height="18" rx="3"></rect>
+                <path d="M8 9h8M8 13h5"></path>
+                <circle cx="16.5" cy="16.5" r="3.5" fill="var(--accent-soft)"></circle>
+                <path d="M16.5 15v3M15 16.5h3"></path>
+              </svg>
+              <h2 id="empty-title">Your ScratchBoard is clear</h2>
+              <p id="empty-desc">Capture quick engineering notes, tasks, and spikes in one responsive workspace.</p>
+              <div class="empty-actions">
+                <button type="button" class="btn btn-primary" id="empty-primary-btn">+ Create First Item</button>
+                <button type="button" class="btn" id="empty-secondary-btn">Restore Sample Items</button>
+              </div>
+            </section>
+
+            <!-- Populated Item List -->
+            <ul class="item-list" id="item-list" role="list"></ul>
+          </main>
+
+          <!-- Centered Grip Pill Resizer (Zero Label Noise, Keyboard + Pointer Accessible) -->
+          <div
+            class="pane-resizer"
+            id="pane-resizer"
+            role="separator"
+            aria-orientation="vertical"
+            aria-label="Resize feed and editor panes"
+            aria-valuemin="320"
+            aria-valuemax="580"
+            aria-valuenow="420"
+            tabindex="0"
+          >
+            <span class="grip-pill" aria-hidden="true"></span>
+          </div>
+
+          <!-- Right Inspector / CRUD Editor Pane -->
+          <section class="editor-pane" id="editor-pane" aria-label="Item inspector and editor">
+            <div class="editor-header">
+              <div class="editor-title-group">
+                <button type="button" class="btn btn-ghost mobile-back-btn" id="mobile-back-btn">
+                  <span aria-hidden="true">&larr;</span>
+                  <span>Board</span>
+                </button>
+                <h2 class="editor-heading" id="editor-heading">Inspect &amp; Edit Item</h2>
+                <button type="button" class="btn-toggletip" aria-expanded="false" aria-controls="tip-editor" aria-label="Editor validation help">?</button>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.4rem;">
+                <span class="arch-tag" id="editor-version-badge">v3</span>
+                <button type="button" class="btn btn-ghost" id="toggle-409-demo-btn" style="min-block-size:28px;padding:0.15rem 0.5rem;font-size:0.75rem;" title="Preview optimistic concurrency conflict state">
+                  409 Demo
+                </button>
+              </div>
+            </div>
+
+            <!-- Editor Loading Skeleton -->
+            <div class="editor-body skeleton" id="editor-skeleton" aria-busy="true" inert aria-hidden="true" hidden>
+              <div class="skel-bar" style="inline-size:100%;block-size:40px;border-radius:10px;"></div>
+              <div class="skel-bar title" style="inline-size:82%;margin-top:0.5rem;"></div>
+              <div class="skel-row"><div class="skel-bar" style="inline-size:48%;block-size:38px;"></div><div class="skel-bar" style="inline-size:48%;block-size:38px;"></div></div>
+              <div class="skel-bar" style="inline-size:100%;block-size:120px;border-radius:8px;"></div>
+            </div>
+
+            <!-- Editor Empty Placeholder -->
+            <div class="editor-body" id="editor-empty-state" hidden>
+              <div class="empty-state" style="margin-block:auto;">
+                <h2>No item selected</h2>
+                <p>Select an item from the board or start drafting a new ScratchBoard entry.</p>
+                <button type="button" class="btn btn-primary" id="editor-empty-new-btn">+ New Item</button>
+              </div>
+            </div>
+
+            <!-- Active Item Form -->
+            <form id="item-form" novalidate style="display:flex;flex-direction:column;flex:1 1 auto;min-block-size:0;">
+              <div class="editor-body">
+                <div class="section-toggletip" id="tip-editor" hidden>
+                  Changes validate on blur/submit. <code>PUT</code> &amp; <code>PATCH</code> support optional <code>version</code> for 409 optimistic concurrency checks.
+                </div>
+
+                <!-- Quick 3-State Status Switcher -->
+                <div class="field">
+                  <span style="font-size:0.84rem;font-weight:700;">Workflow Status</span>
+                  <div class="status-segment" role="group" aria-label="Quick workflow status">
+                    <button type="button" class="seg-btn" data-status-seg="open" aria-pressed="true">
+                      <span aria-hidden="true">&#9675;</span> Open
+                    </button>
+                    <button type="button" class="seg-btn" data-status-seg="in_progress" aria-pressed="false">
+                      <span aria-hidden="true">&#9680;</span> In Progress
+                    </button>
+                    <button type="button" class="seg-btn" data-status-seg="done" aria-pressed="false">
+                      <span aria-hidden="true">&#10003;</span> Done
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Title -->
+                <div class="field">
+                  <div class="field-label-row">
+                    <label for="field-title">Title <span aria-hidden="true" style="color:var(--danger-ink)">*</span></label>
+                    <span class="char-count" id="title-counter">0 / 120</span>
+                  </div>
+                  <span class="field-hint" id="title-hint">Required, 1–120 characters. Trimmed automatically on save.</span>
+                  <input
+                    id="field-title"
+                    name="title"
+                    class="field-input"
+                    type="text"
+                    required
+                    minlength="1"
+                    maxlength="120"
+                    aria-describedby="title-hint"
+                    data-error="title-error"
+                    placeholder="e.g., Wire SQLite WAL mode in ResourceAccess"
+                  >
+                  <div id="title-error" class="error-msg">
+                    <span role="img" aria-label="Error">&#9888;</span>
+                    <span>Please enter a non-empty title (1–120 characters).</span>
+                  </div>
+                </div>
+
+                <!-- Priority & Category -->
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="field-priority">Priority</label>
+                    <select id="field-priority" name="priority" class="field-select">
+                      <option value="high">High</option>
+                      <option value="medium" selected>Medium</option>
+                      <option value="low">Low</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <div class="field-label-row">
+                      <label for="field-category">Category</label>
+                      <span class="char-count" id="category-counter">0 / 32</span>
+                    </div>
+                    <input
+                      id="field-category"
+                      name="category"
+                      class="field-input"
+                      type="text"
+                      maxlength="32"
+                      list="category-suggestions"
+                      data-error="category-error"
+                      placeholder="e.g., Architecture"
+                    >
+                    <datalist id="category-suggestions">
+                      <option value="Architecture"></option>
+                      <option value="Backend"></option>
+                      <option value="Frontend"></option>
+                      <option value="Database"></option>
+                      <option value="DevOps"></option>
+                      <option value="UX"></option>
+                    </datalist>
+                    <div id="category-error" class="error-msg">
+                      <span role="img" aria-label="Error">&#9888;</span>
+                      <span>Category must be 32 characters or fewer.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Tags Editor -->
+                <div class="field">
+                  <div class="field-label-row">
+                    <label for="field-tag-input">Tags</label>
+                    <span class="char-count" id="tags-counter">0 / 10 tags</span>
+                  </div>
+                  <span class="field-hint" id="tags-hint">Optional, up to 10 tags (1–24 chars each, case-insensitive deduped). Press Enter or comma.</span>
+                  <div class="tag-input-row">
+                    <input
+                      id="field-tag-input"
+                      class="field-input"
+                      type="text"
+                      maxlength="24"
+                      aria-describedby="tags-hint"
+                      data-error="tag-error"
+                      placeholder="Add tag (e.g., sqlite, wal)…"
+                    >
+                    <button type="button" class="btn" id="add-tag-btn">Add</button>
+                  </div>
+                  <div id="tag-error" class="error-msg">
+                    <span role="img" aria-label="Error">&#9888;</span>
+                    <span id="tag-error-text">Tag limit or length exceeded.</span>
+                  </div>
+                  <div class="tag-chips-list" id="editor-tag-chips" aria-label="Current item tags"></div>
+                </div>
+
+                <!-- Description -->
+                <div class="field">
+                  <div class="field-label-row">
+                    <label for="field-description">Description</label>
+                    <span class="char-count" id="desc-counter">0 / 2000</span>
+                  </div>
+                  <span class="field-hint" id="desc-hint">Optional implementation notes, acceptance details, or context (&le; 2000 chars).</span>
+                  <textarea
+                    id="field-description"
+                    name="description"
+                    class="field-textarea"
+                    maxlength="2000"
+                    aria-describedby="desc-hint"
+                    placeholder="Capture notes, constraints, or links…"
+                  ></textarea>
+                </div>
+
+                <!-- Metadata Audit Readout -->
+                <dl class="meta-dl" id="editor-meta-dl">
+                  <div>
+                    <dt>Item ID</dt>
+                    <dd id="meta-id">—</dd>
+                  </div>
+                  <div>
+                    <dt>Version</dt>
+                    <dd id="meta-version">v1</dd>
+                  </div>
+                  <div>
+                    <dt>Updated</dt>
+                    <dd id="meta-updated">—</dd>
+                  </div>
+                  <div>
+                    <dt>Completed</dt>
+                    <dd id="meta-completed">—</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <!-- Sticky Editor Footer Actions -->
+              <div class="editor-footer">
+                <button type="button" class="btn btn-danger-outline" id="delete-item-btn">
+                  Delete
+                </button>
+                <div class="editor-footer-actions">
+                  <button type="button" class="btn" id="reset-form-btn">Reset</button>
+                  <button type="submit" class="btn btn-primary" id="save-item-btn">Save Changes</button>
+                </div>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- Tier 1 (< 640px) Bottom Segmented View Switcher -->
+        <nav class="mobile-bottom-nav" aria-label="Workspace views">
+          <button type="button" class="mobile-nav-btn" id="mob-tab-board" aria-current="page">
+            <span>Board</span>
+            <span class="count-pill" id="mob-board-count">7</span>
+          </button>
+          <button type="button" class="mobile-nav-btn" id="mob-tab-editor">
+            <span id="mob-editor-label">Editor</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Native Modal <dialog>: Delete Confirmation (autofocus on Safe Cancel) -->
+  <dialog id="delete-dialog" aria-labelledby="delete-dialog-title" closedby="closerequest">
+    <form method="dialog" class="dialog-content">
+      <h1 class="dialog-title" id="delete-dialog-title">Delete this ScratchBoard item?</h1>
+      <p class="dialog-desc" id="delete-dialog-desc">
+        This permanently removes <strong id="delete-item-name">this item</strong> from SQLite storage (<code>DELETE /api/items/{id}</code>).
+      </p>
+      <div class="dialog-actions">
+        <button type="submit" class="btn" value="cancel" autofocus>Cancel</button>
+        <button type="submit" class="btn btn-danger" value="delete">Delete Item</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Native Modal <dialog>: Mobile/Unfolded Filters & Sort Bottom Sheet -->
+  <dialog id="mobile-filter-sheet" class="bottom-sheet" aria-labelledby="filter-sheet-title" closedby="any">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="dialog-content">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+        <h1 class="dialog-title" id="filter-sheet-title">Filters &amp; Sort</h1>
+        <button type="button" class="btn btn-ghost" id="sheet-reset-btn">Reset All</button>
+      </div>
+
+      <div class="field">
+        <label for="sheet-sort-select">Sort Order</label>
+        <select id="sheet-sort-select" class="field-select">
+          <option value="updated_desc">Updated (Newest)</option>
+          <option value="created_desc">Created (Newest)</option>
+          <option value="priority_desc">Priority (High &rarr; Low)</option>
+          <option value="status_asc">Status (Open &rarr; Done)</option>
+          <option value="title_asc">Title (A &ndash; Z)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <span style="font-size:0.84rem;font-weight:700;">Priority</span>
+        <div class="sidebar-chips" id="sheet-priority-chips"></div>
+      </div>
+
+      <div class="field">
+        <span style="font-size:0.84rem;font-weight:700;">Category</span>
+        <div class="sidebar-chips" id="sheet-category-chips"></div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-primary" id="sheet-done-btn" style="inline-size:100%;">Apply &amp; View Results</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Accessible Non-Intrusive Toast Notification Region -->
+  <div class="toast-region" id="toast-region" role="region" aria-label="Notifications"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // =======================================================================
+      // 1. Canonical Seed Data (Aligned 100% with Architect ScratchItemDto)
+      // =======================================================================
+      const now = Date.now();
+      const minsAgo = (m) => new Date(now - m * 60_000).toISOString();
+
+      const SEED_ITEMS = [
+        {
+          id: '4f2a9c10-7b11-4e92-a31c-100000000001',
+          title: 'Enforce IDesign closed-layer boundaries across API & Managers',
+          description: 'Verify Clients/Api never inject DbContext or ResourceAccess directly. Add architecture unit checks for Managers -> Engines -> ResourceAccess.',
+          status: 'in_progress',
+          isCompleted: false,
+          priority: 'high',
+          category: 'Architecture',
+          tags: ['idesign', 'closed-layers', 'dotnet'],
+          version: 3,
+          createdAt: minsAgo(420),
+          updatedAt: minsAgo(14),
+          completedAt: null
+        },
+        {
+          id: '4f2a9c10-7b11-4e92-a31c-100000000002',
+          title: 'Configure SQLite WAL mode & 5s busy_timeout in Docker volume',
+          description: 'Mount named volume at /app/data/scratchboard.db and execute PRAGMA journal_mode=WAL on connection initialization for safe concurrent reads.',
+          status: 'open',
+          isCompleted: false,
+          priority: 'high',
+          category: 'Database',
+          tags: ['sqlite', 'wal', 'ef-core'],
+          version: 2,
+          createdAt: minsAgo(360),
+          updatedAt: minsAgo(28),
+          completedAt: null
+        },
+        {
+          id: '4f2a9c10-7b11-4e92-a31c-100000000003',
+          title: 'Implement Galaxy Z Fold 7 dual-segment hinge CSS grid',
+          description: 'Use @media (horizontal-viewport-segments: 2) and env(viewport-segment-*) so list and editor panes never cross the physical hinge crease.',
+          status: 'in_progress',
+          isCompleted: false,
+          priority: 'high',
+          category: 'UX',
+          tags: ['foldable', 'responsive', 'css-grid'],
+          version: 2,
+          createdAt: minsAgo(290),
+          updatedAt: minsAgo(41),
+          completedAt: null
+        },
+        {
+          id: '4f2a9c10-7b11-4e92-a31c-100000000004',
+          title: 'Add Nginx reverse proxy rules for /api/ and /health on port 8081',
+          description: 'Route SPA fallback to index.html while forwarding /api/ and /health upstream to the .NET API container with clean timeout headers.',
+          status: 'open',
+          isCompleted: false,
+          priority: 'medium',
+          category: 'DevOps',
+          tags: ['nginx', 'docker-compose', 'proxy'],
+          version: 1,
+          createdAt: minsAgo(210),
+          updatedAt: minsAgo(95),
+          completedAt: null
+        },
+        {
+          id: '4f2a9c10-7b11-4e92-a31c-100000000005',
+          title: 'Build typed Angular ScratchBoardApiService with ProblemDetails parsing',
+          description: 'Map 400 ValidationProblemDetails and 409 Conflict responses cleanly into inline form field errors and retry recovery banners.',
+          status: 'open',
+          isCompleted: false,
+          priority: 'medium',
+          category: 'Frontend',
+          tags: ['angular', 'typed-api', 'errors'],
+          version: 1,
+          createdAt: minsAgo(175),
+          updatedAt: minsAgo(140),
+          completedAt: null
+        },
+        {
+          id: '4f2a9c10-7b11-4e92-a31c-100000000006',
+          title: 'Add keyboard focus-visible rings & Forced Colors fallback tokens',
+          description: 'Verify WCAG AA 4.5:1 text contrast, 3:1 UI borders, and Highlight/CanvasText mappings under Windows High Contrast.',
+          status: 'done',
+          isCompleted: true,
+          priority: 'medium',
+          category: 'UX',
+          tags: ['a11y', 'wcag-aa', 'forced-colors'],
+          version: 4,
+          createdAt: minsAgo(640),
+          updatedAt: minsAgo(180),
+          completedAt: minsAgo(180)
+        },
+        {
+          id: '4f2a9c10-7b11-4e92-a31c-100000000007',
+          title: 'Document xUnit unit & WebApplicationFactory integration test matrix',
+          description: 'Ensure Manager, Engine, and ResourceAccess tests run against isolated SQLite temp databases in CP0.',
+          status: 'done',
+          isCompleted: true,
+          priority: 'low',
+          category: 'Backend',
+          tags: ['xunit', 'testing', 'cp0'],
+          version: 2,
+          createdAt: minsAgo(820),
+          updatedAt: minsAgo(310),
+          completedAt: minsAgo(310)
+        }
+      ];
+
+      // =======================================================================
+      // 2. Application State
+      // =======================================================================
+      const state = {
+        items: structuredClone(SEED_ITEMS),
+        selectedId: SEED_ITEMS[0].id,
+        mode: 'edit', // 'edit' | 'create'
+        uiState: 'populated', // 'populated' | 'loading' | 'empty' | 'error'
+        errorKind: '503', // '503' | '409'
+        devicePreview: 'auto', // 'auto' | 'cover' | 'unfolded' | 'desktop'
+        mobileView: 'board', // 'board' | 'editor'
+        theme: 'light',
+        filters: {
+          status: 'all', // 'all' | 'open' | 'in_progress' | 'done'
+          priority: 'all', // 'all' | 'high' | 'medium' | 'low'
+          category: 'all', // 'all' | string
+          q: '',
+          sort: 'updated_desc'
+        },
+        draftTags: [],
+        draftStatus: 'open',
+        dirty: false,
+        inspectorWidth: 420,
+        lastLoadingMessage: ''
+      };
+
+      // =======================================================================
+      // 3. DOM References
+      // =======================================================================
+      const $ = (sel) => document.querySelector(sel);
+      const htmlEl = document.documentElement;
+      const appStage = $('#app-stage');
+      const appShell = $('#app-shell');
+      const viewportReadout = $('#viewport-readout');
+      const themeToggleBtn = $('#theme-toggle-btn');
+
+      const loadingStatusEl = $('#loading-status');
+      const livePoliteEl = $('#live-polite');
+      const liveAssertiveEl = $('#live-assertive');
+
+      const healthBtn = $('#health-status-btn');
+      const healthLabel = $('#health-label');
+      const guideToggleBtn = $('#guide-toggle-btn');
+      const guidePanel = $('#guide-notes-panel');
+      const guideCloseBtn = $('#guide-close-btn');
+      const newItemBtn = $('#new-item-btn');
+
+      const errorBanner = $('#error-banner');
+      const errorBannerTitle = $('#error-banner-title');
+      const errorBannerDetail = $('#error-banner-detail');
+      const errorBannerCode = $('#error-banner-code');
+      const retrySyncBtn = $('#retry-sync-btn');
+      const simConflictBtn = $('#sim-conflict-btn');
+
+      const sidebarStatusList = $('#sidebar-status-list');
+      const sidebarPrioChips = $('#sidebar-priority-chips');
+      const sidebarCatChips = $('#sidebar-category-chips');
+
+      const kpiGrid = $('#kpi-grid');
+      const searchInput = $('#search-input');
+      const searchClearBtn = $('#search-clear-btn');
+      const sortSelect = $('#sort-select');
+      const compactStatusChips = $('#compact-status-chips');
+      const openFilterSheetBtn = $('#open-filter-sheet-btn');
+      const sheetTriggerLabel = $('#sheet-trigger-label');
+      const resultsSummary = $('#results-summary');
+      const clearFiltersBtn = $('#clear-filters-btn');
+
+      const feedSkeleton = $('#feed-skeleton');
+      const emptyStateEl = $('#empty-state');
+      const emptyTitleEl = $('#empty-title');
+      const emptyDescEl = $('#empty-desc');
+      const emptyPrimaryBtn = $('#empty-primary-btn');
+      const emptySecondaryBtn = $('#empty-secondary-btn');
+      const itemListEl = $('#item-list');
+
+      const paneResizer = $('#pane-resizer');
+      const editorHeading = $('#editor-heading');
+      const editorVersionBadge = $('#editor-version-badge');
+      const toggle409DemoBtn = $('#toggle-409-demo-btn');
+      const editorSkeleton = $('#editor-skeleton');
+      const editorEmptyState = $('#editor-empty-state');
+      const editorEmptyNewBtn = $('#editor-empty-new-btn');
+      const itemForm = $('#item-form');
+      const mobileBackBtn = $('#mobile-back-btn');
+
+      const titleInput = $('#field-title');
+      const prioritySelect = $('#field-priority');
+      const categoryInput = $('#field-category');
+      const tagInput = $('#field-tag-input');
+      const addTagBtn = $('#add-tag-btn');
+      const editorTagChips = $('#editor-tag-chips');
+      const descTextarea = $('#field-description');
+      const titleCounter = $('#title-counter');
+      const categoryCounter = $('#category-counter');
+      const tagsCounter = $('#tags-counter');
+      const descCounter = $('#desc-counter');
+      const tagErrorEl = $('#tag-error');
+      const tagErrorText = $('#tag-error-text');
+
+      const metaDl = $('#editor-meta-dl');
+      const metaId = $('#meta-id');
+      const metaVersion = $('#meta-version');
+      const metaUpdated = $('#meta-updated');
+      const metaCompleted = $('#meta-completed');
+
+      const deleteItemBtn = $('#delete-item-btn');
+      const resetFormBtn = $('#reset-form-btn');
+      const saveItemBtn = $('#save-item-btn');
+
+      const mobTabBoard = $('#mob-tab-board');
+      const mobTabEditor = $('#mob-tab-editor');
+      const mobBoardCount = $('#mob-board-count');
+      const mobEditorLabel = $('#mob-editor-label');
+
+      const deleteDialog = $('#delete-dialog');
+      const deleteItemName = $('#delete-item-name');
+      const mobileFilterSheet = $('#mobile-filter-sheet');
+      const sheetSortSelect = $('#sheet-sort-select');
+      const sheetPrioChips = $('#sheet-priority-chips');
+      const sheetCatChips = $('#sheet-category-chips');
+      const sheetResetBtn = $('#sheet-reset-btn');
+      const sheetDoneBtn = $('#sheet-done-btn');
+      const toastRegion = $('#toast-region');
+
+      // =======================================================================
+      // 4. Helpers: Formatting, Icons, Announcements, Counts & Filtering
+      // =======================================================================
+      const STATUS_META = {
+        open: { label: 'Open', icon: '○' },
+        in_progress: { label: 'In Progress', icon: '◐' },
+        done: { label: 'Done', icon: '✓' }
+      };
+
+      const PRIO_META = {
+        high: { label: 'High', weight: 3, icon: '▲▲' },
+        medium: { label: 'Medium', weight: 2, icon: '●' },
+        low: { label: 'Low', weight: 1, icon: '▼' }
+      };
+
+      const STATUS_ORDER = { open: 1, in_progress: 2, done: 3 };
+
+      function escapeHtml(str) {
+        return String(str)
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '&lt;')
+          .replaceAll('>', '&gt;')
+          .replaceAll('"', '&quot;')
+          .replaceAll("'", '&#39;');
+      }
+
+      function relativeTime(iso) {
+        if (!iso) return '—';
+        const diffSec = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 1000));
+        if (diffSec < 60) return 'just now';
+        const mins = Math.floor(diffSec / 60);
+        if (mins < 60) return `${mins}m ago`;
+        const hrs = Math.floor(mins / 60);
+        if (hrs < 24) return `${hrs}h ago`;
+        const days = Math.floor(hrs / 24);
+        return `${days}d ago`;
+      }
+
+      function formatUtcShort(iso) {
+        if (!iso) return '—';
+        const d = new Date(iso);
+        return d.toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
+      }
+
+      function computeCounts(items) {
+        let open = 0, inProgress = 0, done = 0, highPriorityOpen = 0;
+        for (const item of items) {
+          if (item.status === 'open') {
+            open++;
+            if (item.priority === 'high') highPriorityOpen++;
+          } else if (item.status === 'in_progress') {
+            inProgress++;
+            if (item.priority === 'high') highPriorityOpen++;
+          } else if (item.status === 'done') {
+            done++;
+          }
+        }
+        return { total: items.length, open, inProgress, done, highPriorityOpen };
+      }
+
+      function getCategories(items) {
+        const map = new Map();
+        for (const item of items) {
+          const cat = (item.category || '').trim();
+          if (!cat) continue;
+          const key = cat.toLowerCase();
+          if (!map.has(key)) map.set(key, { name: cat, count: 0 });
+          map.get(key).count++;
+        }
+        return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      function getFilteredItems() {
+        const q = state.filters.q.trim().toLowerCase();
+        const filtered = state.items.filter((item) => {
+          if (state.filters.status !== 'all' && item.status !== state.filters.status) return false;
+          if (state.filters.priority !== 'all' && item.priority !== state.filters.priority) return false;
+          if (state.filters.category !== 'all' && (item.category || '').toLowerCase() !== state.filters.category.toLowerCase()) return false;
+          if (q) {
+            const haystack = [
+              item.title,
+              item.description || '',
+              item.category || '',
+              ...(item.tags || [])
+            ].join(' ').toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          switch (state.filters.sort) {
+            case 'created_desc':
+              return new Date(b.createdAt) - new Date(a.createdAt);
+            case 'priority_desc':
+              return (PRIO_META[b.priority].weight - PRIO_META[a.priority].weight) ||
+                (new Date(b.updatedAt) - new Date(a.updatedAt));
+            case 'status_asc':
+              return (STATUS_ORDER[a.status] - STATUS_ORDER[b.status]) ||
+                (new Date(b.updatedAt) - new Date(a.updatedAt));
+            case 'title_asc':
+              return a.title.localeCompare(b.title);
+            case 'updated_desc':
+            default:
+              return new Date(b.updatedAt) - new Date(a.updatedAt);
+          }
+        });
+        return filtered;
+      }
+
+      function announce(msg, assertive = false) {
+        const target = assertive ? liveAssertiveEl : livePoliteEl;
+        target.textContent = '';
+        setTimeout(() => {
+          target.textContent = msg;
+        }, 40);
+      }
+
+      function showToast(message) {
+        const card = document.createElement('div');
+        card.className = 'toast-card';
+        card.innerHTML = `<span>${escapeHtml(message)}</span>`;
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'toast-close';
+        closeBtn.setAttribute('aria-label', 'Dismiss notification');
+        closeBtn.innerHTML = '&times;';
+        closeBtn.addEventListener('click', () => card.remove());
+        card.appendChild(closeBtn);
+        toastRegion.appendChild(card);
+        setTimeout(() => {
+          if (card.isConnected && !card.contains(document.activeElement)) {
+            card.remove();
+          }
+        }, 4200);
+      }
+
+      // =======================================================================
+      // 5. Validation & Accessible Error Sync (Modern Web Guidance Pattern)
+      // =======================================================================
+      const flaggedFields = new WeakSet();
+
+      function linkFieldError(el, shown) {
+        const errorId = el.dataset.error;
+        if (!errorId) return;
+        const errBox = document.getElementById(errorId);
+        if (errBox) errBox.classList.toggle('is-visible', shown);
+        const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errorId);
+        if (shown) ids.push(errorId);
+        if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+        else el.removeAttribute('aria-describedby');
+      }
+
+      function validateField(el, fromSubmitOrBlur = false) {
+        if (!el || !el.matches?.('input, select, textarea')) return true;
+        let isValid = el.checkValidity();
+        if (el === titleInput && titleInput.value.trim().length === 0) {
+          isValid = false;
+        }
+        const shouldShow = !isValid && (fromSubmitOrBlur || el.matches(':user-invalid') || flaggedFields.has(el));
+        el.classList.toggle('user-invalid-fallback', shouldShow);
+        el.setAttribute('aria-invalid', shouldShow ? 'true' : 'false');
+        linkFieldError(el, shouldShow);
+        if (shouldShow) flaggedFields.add(el);
+        else flaggedFields.delete(el);
+        return isValid;
+      }
+
+      function clearFormValidation() {
+        for (const el of [titleInput, categoryInput, tagInput, descTextarea]) {
+          flaggedFields.delete(el);
+          el.classList.remove('user-invalid-fallback');
+          el.setAttribute('aria-invalid', 'false');
+          linkFieldError(el, false);
+        }
+        tagErrorEl.classList.remove('is-visible');
+      }
+
+      function updateCounters() {
+        titleCounter.textContent = `${titleInput.value.length} / 120`;
+        categoryCounter.textContent = `${categoryInput.value.length} / 32`;
+        tagsCounter.textContent = `${state.draftTags.length} / 10 tags`;
+        descCounter.textContent = `${descTextarea.value.length} / 2000`;
+      }
+
+      // =======================================================================
+      // 6. Render Functions
+      // =======================================================================
+      function renderAll() {
+        const activeItems = state.uiState === 'empty' ? [] : state.items;
+        const counts = computeCounts(activeItems);
+        const categories = getCategories(activeItems);
+        const filtered = state.uiState === 'empty' ? [] : getFilteredItems();
+
+        // Sync top bar state/device controls
+        document.querySelectorAll('[data-state-btn]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.dataset.stateBtn === state.uiState ? 'true' : 'false');
+        });
+        document.querySelectorAll('[data-device-btn]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.dataset.deviceBtn === state.devicePreview ? 'true' : 'false');
+        });
+        appShell.dataset.devicePreview = state.devicePreview;
+        appShell.dataset.mobileView = state.mobileView;
+        appStage.classList.toggle('is-framed', state.devicePreview !== 'auto');
+
+        const readoutMap = {
+          auto: `Auto · ${window.innerWidth}px`,
+          cover: 'Fold Cover · 390px (<640)',
+          unfolded: 'Fold Open · 780px (2 segments)',
+          desktop: 'Desktop Studio · 1280px'
+        };
+        viewportReadout.textContent = readoutMap[state.devicePreview] || 'Auto';
+
+        // Health & Error Banner
+        const isErr = state.uiState === 'error';
+        errorBanner.hidden = !isErr;
+        healthBtn.classList.toggle('is-error', isErr);
+        healthLabel.textContent = isErr ? (state.errorKind === '409' ? '409 Conflict' : 'API Degraded') : 'API Healthy';
+
+        if (isErr) {
+          if (state.errorKind === '409') {
+            errorBannerTitle.textContent = 'Version conflict detected on update';
+            errorBannerDetail.textContent = 'Another session modified this ScratchBoard item before your save. Reload the latest version before re-applying changes.';
+            errorBannerCode.textContent = 'HTTP 409 Conflict · PUT /api/items/{id} · Expected version != current';
+            retrySyncBtn.textContent = 'Reload Latest';
+            simConflictBtn.textContent = 'Preview 503 Unavailable';
+          } else {
+            errorBannerTitle.textContent = 'Unable to sync ScratchBoard items';
+            errorBannerDetail.textContent = 'SQLite storage health check returned an unavailable response. Local draft edits remain intact.';
+            errorBannerCode.textContent = 'HTTP 503 Service Unavailable · /api/items · SQLite busy/unreachable';
+            retrySyncBtn.textContent = 'Retry Sync';
+            simConflictBtn.textContent = 'Preview 409 Conflict';
+          }
+        }
+
+        // Render Sidebar Statuses
+        const statusNavDefs = [
+          { id: 'all', label: 'All Items', count: counts.total },
+          { id: 'open', label: 'Open', count: counts.open },
+          { id: 'in_progress', label: 'In Progress', count: counts.inProgress },
+          { id: 'done', label: 'Done', count: counts.done }
+        ];
+
+        sidebarStatusList.innerHTML = statusNavDefs.map((s) => `
+          <li>
+            <button type="button" class="nav-filter-btn" data-filter-status="${s.id}" aria-pressed="${state.filters.status === s.id}">
+              <span class="nav-label-wrap">${escapeHtml(s.label)}</span>
+              <span class="count-pill">${s.count}</span>
+            </button>
+          </li>
+        `).join('');
+
+        // Compact Status Chips (Cover & Unfolded)
+        compactStatusChips.innerHTML = statusNavDefs.map((s) => `
+          <button type="button" class="filter-chip" data-filter-status="${s.id}" aria-pressed="${state.filters.status === s.id}">
+            ${escapeHtml(s.label)} (${s.count})
+          </button>
+        `).join('');
+
+        // Priority Chips (Sidebar + Mobile Sheet)
+        const prioDefs = [
+          { id: 'all', label: 'All' },
+          { id: 'high', label: 'High' },
+          { id: 'medium', label: 'Medium' },
+          { id: 'low', label: 'Low' }
+        ];
+        const renderPrioHtml = prioDefs.map((p) => `
+          <button type="button" class="filter-chip" data-filter-priority="${p.id}" aria-pressed="${state.filters.priority === p.id}">
+            ${escapeHtml(p.label)}
+          </button>
+        `).join('');
+        sidebarPrioChips.innerHTML = renderPrioHtml;
+        sheetPrioChips.innerHTML = renderPrioHtml;
+
+        // Category Chips (Sidebar + Mobile Sheet)
+        const catHtml = [
+          `<button type="button" class="filter-chip" data-filter-category="all" aria-pressed="${state.filters.category === 'all'}">All</button>`,
+          ...categories.map((c) => `
+            <button type="button" class="filter-chip" data-filter-category="${escapeHtml(c.name)}" aria-pressed="${state.filters.category.toLowerCase() === c.name.toLowerCase()}">
+              ${escapeHtml(c.name)} (${c.count})
+            </button>
+          `)
+        ].join('');
+        sidebarCatChips.innerHTML = catHtml;
+        sheetCatChips.innerHTML = catHtml;
+
+        // KPI Strip (@container 4-col -> 2x2)
+        const kpiDefs = [
+          { id: 'all', label: 'Total', value: counts.total, sub: `${categories.length} categories` },
+          {
+            id: 'open',
+            label: 'Open',
+            value: counts.open,
+            sub: counts.highPriorityOpen > 0
+              ? `<span class="kpi-urgent">${counts.highPriorityOpen} high active</span>`
+              : 'All clear'
+          },
+          { id: 'in_progress', label: 'In Progress', value: counts.inProgress, sub: 'Active work' },
+          {
+            id: 'done',
+            label: 'Completed',
+            value: counts.done,
+            sub: counts.total ? `${Math.round((counts.done / counts.total) * 100)}% done` : '0% done'
+          }
+        ];
+
+        kpiGrid.innerHTML = kpiDefs.map((k) => `
+          <button type="button" class="kpi-card" data-filter-status="${k.id}" aria-pressed="${state.filters.status === k.id}">
+            <span class="kpi-label">${escapeHtml(k.label)}</span>
+            <span class="kpi-value">${k.value}</span>
+            <span class="kpi-sub">${k.sub}</span>
+          </button>
+        `).join('');
+
+        // Toolbar Summary & Clear Filters
+        const hasFilters = state.filters.status !== 'all' ||
+          state.filters.priority !== 'all' ||
+          state.filters.category !== 'all' ||
+          state.filters.q.trim() !== '';
+        searchClearBtn.hidden = state.filters.q.length === 0;
+        clearFiltersBtn.hidden = !hasFilters;
+        sortSelect.value = state.filters.sort;
+        sheetSortSelect.value = state.filters.sort;
+
+        const extraFilterCount = (state.filters.priority !== 'all' ? 1 : 0) +
+          (state.filters.category !== 'all' ? 1 : 0) +
+          (state.filters.sort !== 'updated_desc' ? 1 : 0);
+        sheetTriggerLabel.textContent = extraFilterCount > 0 ? `Filters (${extraFilterCount})` : 'Filters & Sort';
+
+        if (state.uiState === 'loading') {
+          resultsSummary.textContent = 'Syncing items from /api/items…';
+        } else if (state.uiState === 'empty') {
+          resultsSummary.textContent = '0 items';
+        } else {
+          resultsSummary.textContent = `Showing ${filtered.length} of ${activeItems.length} items`;
+        }
+
+        // Feed Skeleton / Empty / List Visibility
+        const isLoading = state.uiState === 'loading';
+        feedSkeleton.hidden = !isLoading;
+        editorSkeleton.hidden = !isLoading;
+
+        if (isLoading) {
+          itemListEl.hidden = true;
+          emptyStateEl.hidden = true;
+          itemForm.hidden = true;
+          editorEmptyState.hidden = true;
+        } else if (state.uiState === 'empty' || activeItems.length === 0) {
+          itemListEl.hidden = true;
+          emptyStateEl.hidden = false;
+          emptyTitleEl.textContent = 'Your ScratchBoard is clear';
+          emptyDescEl.textContent = 'Capture tasks, architecture spikes, and quick engineering notes in one focused workspace.';
+          emptyPrimaryBtn.textContent = '+ Create First Item';
+          emptyPrimaryBtn.dataset.emptyAction = 'create';
+          emptySecondaryBtn.hidden = false;
+          emptySecondaryBtn.textContent = 'Restore Sample Items';
+          emptySecondaryBtn.dataset.emptyAction = 'restore';
+
+          if (state.mode === 'create') {
+            itemForm.hidden = false;
+            editorEmptyState.hidden = true;
+          } else {
+            itemForm.hidden = true;
+            editorEmptyState.hidden = false;
+          }
+        } else if (filtered.length === 0) {
+          itemListEl.hidden = true;
+          emptyStateEl.hidden = false;
+          emptyTitleEl.textContent = 'No matching items';
+          emptyDescEl.textContent = 'No ScratchBoard items match your current status, priority, category, or search filters.';
+          emptyPrimaryBtn.textContent = 'Clear All Filters';
+          emptyPrimaryBtn.dataset.emptyAction = 'clear-filters';
+          emptySecondaryBtn.hidden = true;
+          renderFeedItems([]);
+          syncEditorPaneVisibility();
+        } else {
+          emptyStateEl.hidden = true;
+          itemListEl.hidden = false;
+          renderFeedItems(filtered);
+          syncEditorPaneVisibility();
+        }
+
+        // Mobile Bottom Switcher Labels & Active Page State
+        mobBoardCount.textContent = String(activeItems.length);
+        mobEditorLabel.textContent = state.mode === 'create' ? 'New Item' : 'Editor';
+        mobTabBoard.setAttribute('aria-current', state.mobileView === 'board' ? 'page' : 'false');
+        mobTabEditor.setAttribute('aria-current', state.mobileView === 'editor' ? 'page' : 'false');
+      }
+
+      function renderFeedItems(items) {
+        itemListEl.innerHTML = items.map((item) => {
+          const isSelected = state.mode === 'edit' && state.selectedId === item.id;
+          const st = STATUS_META[item.status];
+          const pr = PRIO_META[item.priority];
+          const tagsToShow = (item.tags || []).slice(0, 3);
+          const extraTags = Math.max(0, (item.tags || []).length - 3);
+
+          return `
+            <li class="item-card ${isSelected ? 'is-selected' : ''} ${item.isCompleted ? 'is-done' : ''}" data-item-id="${item.id}">
+              <button
+                type="button"
+                class="toggle-check"
+                data-toggle-id="${item.id}"
+                aria-pressed="${item.isCompleted ? 'true' : 'false'}"
+                aria-label="${item.isCompleted ? `Mark ${escapeHtml(item.title)} as open` : `Mark ${escapeHtml(item.title)} as done`}"
+              >
+                ${item.isCompleted ? '&#10003;' : ''}
+              </button>
+
+              <button
+                type="button"
+                class="item-select-btn"
+                data-select-id="${item.id}"
+                ${isSelected ? 'aria-current="true"' : ''}
+              >
+                <div class="item-card-top">
+                  <h3 class="item-card-title">${escapeHtml(item.title)}</h3>
+                </div>
+                ${item.description ? `<p class="item-card-desc">${escapeHtml(item.description)}</p>` : ''}
+                <div class="item-card-meta">
+                  <span class="badge badge-status-${item.status}">
+                    <span aria-hidden="true">${st.icon}</span>
+                    <span>${st.label}</span>
+                  </span>
+                  <span class="badge badge-prio-${item.priority}">
+                    <span aria-hidden="true">${pr.icon}</span>
+                    <span>${pr.label}</span>
+                  </span>
+                  ${item.category ? `<span class="badge badge-category">${escapeHtml(item.category)}</span>` : ''}
+                  ${tagsToShow.map((t) => `<span class="tag-pill">#${escapeHtml(t)}</span>`).join('')}
+                  ${extraTags > 0 ? `<span class="tag-pill">+${extraTags}</span>` : ''}
+                  <span class="item-time">v${item.version} &middot; ${relativeTime(item.updatedAt)}</span>
+                </div>
+              </button>
+            </li>
+          `;
+        }).join('');
+      }
+
+      function syncEditorPaneVisibility() {
+        if (state.uiState === 'loading') return;
+        if (state.mode === 'create') {
+          editorEmptyState.hidden = true;
+          itemForm.hidden = false;
+          return;
+        }
+        const selected = state.items.find((i) => i.id === state.selectedId);
+        if (!selected) {
+          editorEmptyState.hidden = false;
+          itemForm.hidden = true;
+        } else {
+          editorEmptyState.hidden = true;
+          itemForm.hidden = false;
+        }
+      }
+
+      function loadEditorFromSelection() {
+        clearFormValidation();
+        if (state.mode === 'create') {
+          editorHeading.textContent = 'Create New Item';
+          editorVersionBadge.textContent = 'Draft';
+          state.draftStatus = 'open';
+          state.draftTags = [];
+          titleInput.value = '';
+          prioritySelect.value = 'medium';
+          categoryInput.value = '';
+          tagInput.value = '';
+          descTextarea.value = '';
+          deleteItemBtn.hidden = true;
+          resetFormBtn.textContent = 'Cancel';
+          saveItemBtn.textContent = 'Create Item';
+          metaDl.hidden = true;
+        } else {
+          const item = state.items.find((i) => i.id === state.selectedId);
+          if (!item) {
+            syncEditorPaneVisibility();
+            return;
+          }
+          editorHeading.textContent = 'Inspect & Edit Item';
+          editorVersionBadge.textContent = `v${item.version}`;
+          state.draftStatus = item.status;
+          state.draftTags = [...(item.tags || [])];
+          titleInput.value = item.title;
+          prioritySelect.value = item.priority;
+          categoryInput.value = item.category || '';
+          tagInput.value = '';
+          descTextarea.value = item.description || '';
+          deleteItemBtn.hidden = false;
+          resetFormBtn.textContent = 'Reset';
+          saveItemBtn.textContent = 'Save Changes';
+          metaDl.hidden = false;
+          metaId.textContent = item.id.slice(0, 8) + '…';
+          metaVersion.textContent = `v${item.version}`;
+          metaUpdated.textContent = formatUtcShort(item.updatedAt);
+          metaCompleted.textContent = item.completedAt ? formatUtcShort(item.completedAt) : '—';
+        }
+        state.dirty = false;
+        renderStatusSegment();
+        renderEditorTags();
+        updateCounters();
+        syncEditorPaneVisibility();
+      }
+
+      function renderStatusSegment() {
+        document.querySelectorAll('[data-status-seg]').forEach((btn) => {
+          btn.setAttribute('aria-pressed', btn.dataset.statusSeg === state.draftStatus ? 'true' : 'false');
+        });
+      }
+
+      function renderEditorTags() {
+        editorTagChips.innerHTML = state.draftTags.map((tag, idx) => `
+          <span class="tag-chip-edit">
+            <span>#${escapeHtml(tag)}</span>
+            <button type="button" class="tag-remove-btn" data-remove-tag-idx="${idx}" aria-label="Remove tag ${escapeHtml(tag)}">&times;</button>
+          </span>
+        `).join('');
+      }
+
+      // =======================================================================
+      // 7. CRUD Actions
+      // =======================================================================
+      function startCreateItem() {
+        if (state.uiState === 'loading') state.uiState = 'populated';
+        state.mode = 'create';
+        state.mobileView = 'editor';
+        renderAll();
+        loadEditorFromSelection();
+        titleInput.focus();
+      }
+
+      function selectItem(id) {
+        state.mode = 'edit';
+        state.selectedId = id;
+        state.mobileView = 'editor';
+        renderAll();
+        loadEditorFromSelection();
+      }
+
+      function toggleItemComplete(id) {
+        const item = state.items.find((i) => i.id === id);
+        if (!item) return;
+        const ts = new Date().toISOString();
+        if (item.status === 'done') {
+          item.status = 'open';
+          item.isCompleted = false;
+          item.completedAt = null;
+        } else {
+          item.status = 'done';
+          item.isCompleted = true;
+          item.completedAt = ts;
+        }
+        item.version += 1;
+        item.updatedAt = ts;
+
+        if (state.mode === 'edit' && state.selectedId === id) {
+          loadEditorFromSelection();
+        }
+        renderAll();
+        const msg = `${item.title} marked ${STATUS_META[item.status].label}.`;
+        announce(msg);
+        showToast(msg);
+      }
+
+      function addDraftTag() {
+        const raw = tagInput.value.trim().replace(/^#+/, '');
+        if (!raw) return;
+        if (raw.length > 24) {
+          tagErrorText.textContent = 'Each tag must be 1–24 characters.';
+          tagErrorEl.classList.add('is-visible');
+          return;
+        }
+        if (state.draftTags.length >= 10) {
+          tagErrorText.textContent = 'Maximum of 10 tags per item.';
+          tagErrorEl.classList.add('is-visible');
+          return;
+        }
+        if (state.draftTags.some((t) => t.toLowerCase() === raw.toLowerCase())) {
+          tagErrorText.textContent = `Tag "${raw}" is already added.`;
+          tagErrorEl.classList.add('is-visible');
+          return;
+        }
+        tagErrorEl.classList.remove('is-visible');
+        state.draftTags.push(raw);
+        tagInput.value = '';
+        state.dirty = true;
+        renderEditorTags();
+        updateCounters();
+      }
+
+      function handleSaveSubmit(e) {
+        e.preventDefault();
+        const validTitle = validateField(titleInput, true);
+        const validCat = validateField(categoryInput, true);
+        if (!validTitle) {
+          titleInput.focus();
+          return;
+        }
+        if (!validCat) {
+          categoryInput.focus();
+          return;
+        }
+
+        const ts = new Date().toISOString();
+        const trimmedTitle = titleInput.value.trim();
+        const trimmedDesc = descTextarea.value.trim() || null;
+        const trimmedCat = categoryInput.value.trim() || null;
+        const status = state.draftStatus;
+        const isCompleted = status === 'done';
+
+        if (state.mode === 'create') {
+          const created = {
+            id: crypto.randomUUID ? crypto.randomUUID() : `4f2a9c10-0000-4000-8000-${Date.now().toString().slice(-12)}`,
+            title: trimmedTitle,
+            description: trimmedDesc,
+            status,
+            isCompleted,
+            priority: prioritySelect.value,
+            category: trimmedCat,
+            tags: [...state.draftTags],
+            version: 1,
+            createdAt: ts,
+            updatedAt: ts,
+            completedAt: isCompleted ? ts : null
+          };
+          state.items.unshift(created);
+          state.selectedId = created.id;
+          state.mode = 'edit';
+          state.uiState = 'populated';
+          state.mobileView = 'board';
+          renderAll();
+          loadEditorFromSelection();
+          announce(`Created item ${created.title}`);
+          showToast(`Created "${created.title}"`);
+        } else {
+          const item = state.items.find((i) => i.id === state.selectedId);
+          if (!item) return;
+          const prevDone = item.status === 'done';
+          item.title = trimmedTitle;
+          item.description = trimmedDesc;
+          item.status = status;
+          item.isCompleted = isCompleted;
+          item.priority = prioritySelect.value;
+          item.category = trimmedCat;
+          item.tags = [...state.draftTags];
+          item.version += 1;
+          item.updatedAt = ts;
+          item.completedAt = isCompleted ? (prevDone ? item.completedAt : ts) : null;
+          renderAll();
+          loadEditorFromSelection();
+          announce(`Saved changes to ${item.title}`);
+          showToast(`Saved "${item.title}" (v${item.version})`);
+        }
+      }
+
+      function executeDeleteSelected() {
+        const idx = state.items.findIndex((i) => i.id === state.selectedId);
+        if (idx === -1) return;
+        const [removed] = state.items.splice(idx, 1);
+        const remaining = getFilteredItems();
+        if (state.items.length === 0) {
+          state.selectedId = null;
+          state.uiState = 'empty';
+          state.mobileView = 'board';
+        } else {
+          state.selectedId = (remaining[0] || state.items[0]).id;
+          state.mobileView = 'board';
+        }
+        renderAll();
+        loadEditorFromSelection();
+        announce(`Deleted ${removed.title}`);
+        showToast(`Deleted "${removed.title}"`);
+      }
+
+      // =======================================================================
+      // 8. State Switching (Populated / Loading / Empty / Error)
+      // =======================================================================
+      function setUiState(nextState, errorKind = '503') {
+        state.uiState = nextState;
+        state.errorKind = errorKind;
+        if (nextState === 'loading') {
+          let msg = 'Loading ScratchBoard items';
+          if (msg === state.lastLoadingMessage) msg += '\u00A0';
+          state.lastLoadingMessage = msg;
+          setTimeout(() => { loadingStatusEl.textContent = msg; }, 80);
+        } else {
+          loadingStatusEl.textContent = '';
+        }
+        if (nextState === 'populated' && state.items.length === 0) {
+          state.items = structuredClone(SEED_ITEMS);
+          state.selectedId = state.items[0].id;
+          state.mode = 'edit';
+        }
+        renderAll();
+        if (nextState === 'populated') loadEditorFromSelection();
+      }
+
+      // =======================================================================
+      // 9. Event Wiring
+      // =======================================================================
+      // Mockup Harness Controls
+      document.querySelectorAll('[data-state-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => setUiState(btn.dataset.stateBtn));
+      });
+
+      document.querySelectorAll('[data-device-btn]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.devicePreview = btn.dataset.deviceBtn;
+          renderAll();
+        });
+      });
+
+      themeToggleBtn.addEventListener('click', () => {
+        state.theme = state.theme === 'light' ? 'dark' : 'light';
+        htmlEl.dataset.theme = state.theme;
+        themeToggleBtn.setAttribute('aria-pressed', state.theme === 'dark' ? 'true' : 'false');
+        themeToggleBtn.textContent = state.theme === 'dark' ? 'Light Theme' : 'Dark Theme';
+      });
+
+      // Guide Notes & Toggletips (Progressive Disclosure)
+      guideToggleBtn.addEventListener('click', () => {
+        const nextOpen = guidePanel.hidden;
+        guidePanel.hidden = !nextOpen;
+        guideToggleBtn.setAttribute('aria-expanded', String(nextOpen));
+      });
+      guideCloseBtn.addEventListener('click', () => {
+        guidePanel.hidden = true;
+        guideToggleBtn.setAttribute('aria-expanded', 'false');
+        guideToggleBtn.focus();
+      });
+
+      document.querySelectorAll('.btn-toggletip').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.getAttribute('aria-controls'));
+          if (!target) return;
+          const next = target.hidden;
+          target.hidden = !next;
+          btn.setAttribute('aria-expanded', String(next));
+        });
+      });
+
+      // Error Recovery Controls
+      retrySyncBtn.addEventListener('click', () => {
+        setUiState('loading');
+        setTimeout(() => {
+          setUiState('populated');
+          showToast('Synced ScratchBoard items from /api/items');
+        }, 550);
+      });
+
+      simConflictBtn.addEventListener('click', () => {
+        setUiState('error', state.errorKind === '409' ? '503' : '409');
+      });
+
+      toggle409DemoBtn.addEventListener('click', () => {
+        setUiState('error', state.uiState === 'error' && state.errorKind === '409' ? '503' : '409');
+      });
+
+      healthBtn.addEventListener('click', () => {
+        if (state.uiState === 'error') {
+          setUiState('populated');
+          showToast('Health check passed: SQLite WAL mode Healthy');
+        } else {
+          showToast('GET /health -> 200 Healthy (SQLite WAL mode active)');
+        }
+      });
+
+      // Filters & Search (Delegated across Sidebar, KPI Strip, Compact Strip & Mobile Sheet)
+      document.addEventListener('click', (e) => {
+        const statusBtn = e.target.closest('[data-filter-status]');
+        if (statusBtn) {
+          state.filters.status = statusBtn.dataset.filterStatus;
+          if (state.uiState === 'loading') state.uiState = 'populated';
+          renderAll();
+          return;
+        }
+        const prioBtn = e.target.closest('[data-filter-priority]');
+        if (prioBtn) {
+          state.filters.priority = prioBtn.dataset.filterPriority;
+          renderAll();
+          return;
+        }
+        const catBtn = e.target.closest('[data-filter-category]');
+        if (catBtn) {
+          state.filters.category = catBtn.dataset.filterCategory;
+          renderAll();
+          return;
+        }
+      });
+
+      searchInput.addEventListener('input', () => {
+        state.filters.q = searchInput.value;
+        renderAll();
+      });
+
+      searchClearBtn.addEventListener('click', () => {
+        state.filters.q = '';
+        searchInput.value = '';
+        searchInput.focus();
+        renderAll();
+      });
+
+      sortSelect.addEventListener('change', () => {
+        state.filters.sort = sortSelect.value;
+        renderAll();
+      });
+
+      sheetSortSelect.addEventListener('change', () => {
+        state.filters.sort = sheetSortSelect.value;
+        renderAll();
+      });
+
+      clearFiltersBtn.addEventListener('click', () => {
+        state.filters = { status: 'all', priority: 'all', category: 'all', q: '', sort: 'updated_desc' };
+        searchInput.value = '';
+        renderAll();
+      });
+
+      // Empty State Buttons
+      emptyPrimaryBtn.addEventListener('click', () => {
+        const action = emptyPrimaryBtn.dataset.emptyAction;
+        if (action === 'clear-filters') {
+          state.filters = { status: 'all', priority: 'all', category: 'all', q: '', sort: 'updated_desc' };
+          searchInput.value = '';
+          renderAll();
+        } else {
+          startCreateItem();
+        }
+      });
+
+      emptySecondaryBtn.addEventListener('click', () => {
+        state.items = structuredClone(SEED_ITEMS);
+        state.selectedId = state.items[0].id;
+        state.mode = 'edit';
+        setUiState('populated');
+        showToast('Restored 7 sample ScratchBoard items');
+      });
+
+      editorEmptyNewBtn.addEventListener('click', startCreateItem);
+      newItemBtn.addEventListener('click', startCreateItem);
+
+      // Item Feed Interactions (Toggle & Select)
+      itemListEl.addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('[data-toggle-id]');
+        if (toggleBtn) {
+          toggleItemComplete(toggleBtn.dataset.toggleId);
+          return;
+        }
+        const selectBtn = e.target.closest('[data-select-id]');
+        if (selectBtn) {
+          selectItem(selectBtn.dataset.selectId);
+        }
+      });
+
+      // Editor Controls
+      document.querySelectorAll('[data-status-seg]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.draftStatus = btn.dataset.statusSeg;
+          state.dirty = true;
+          renderStatusSegment();
+          if (state.mode === 'edit') {
+            const item = state.items.find((i) => i.id === state.selectedId);
+            if (item && item.status !== state.draftStatus) {
+              const ts = new Date().toISOString();
+              item.status = state.draftStatus;
+              item.isCompleted = item.status === 'done';
+              item.completedAt = item.isCompleted ? ts : null;
+              item.version += 1;
+              item.updatedAt = ts;
+              renderAll();
+              loadEditorFromSelection();
+              const msg = `Status updated to ${STATUS_META[item.status].label}`;
+              announce(msg);
+              showToast(msg);
+            }
+          }
+        });
+      });
+
+      addTagBtn.addEventListener('click', addDraftTag);
+      tagInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ',') {
+          e.preventDefault();
+          addDraftTag();
+        }
+      });
+
+      editorTagChips.addEventListener('click', (e) => {
+        const removeBtn = e.target.closest('[data-remove-tag-idx]');
+        if (!removeBtn) return;
+        const idx = Number(removeBtn.dataset.removeTagIdx);
+        state.draftTags.splice(idx, 1);
+        state.dirty = true;
+        tagErrorEl.classList.remove('is-visible');
+        renderEditorTags();
+        updateCounters();
+      });
+
+      [titleInput, categoryInput, descTextarea].forEach((el) => {
+        el.addEventListener('input', () => {
+          state.dirty = true;
+          updateCounters();
+          if (el.getAttribute('aria-invalid') === 'true') validateField(el);
+        });
+        el.addEventListener('blur', () => validateField(el, true));
+      });
+
+      itemForm.addEventListener('submit', handleSaveSubmit);
+
+      resetFormBtn.addEventListener('click', () => {
+        if (state.mode === 'create') {
+          state.mode = 'edit';
+          state.mobileView = 'board';
+          renderAll();
+          loadEditorFromSelection();
+        } else {
+          loadEditorFromSelection();
+          showToast('Reverted unsaved editor changes');
+        }
+      });
+
+      // Delete Confirmation Dialog (<dialog>)
+      deleteItemBtn.addEventListener('click', () => {
+        const item = state.items.find((i) => i.id === state.selectedId);
+        if (!item) return;
+        deleteItemName.textContent = item.title;
+        deleteDialog.showModal();
+      });
+
+      deleteDialog.addEventListener('close', () => {
+        const result = deleteDialog.returnValue;
+        deleteDialog.returnValue = '';
+        if (result === 'delete') {
+          executeDeleteSelected();
+        }
+      });
+
+      // Mobile / Unfolded Filter Bottom Sheet
+      openFilterSheetBtn.addEventListener('click', () => {
+        mobileFilterSheet.showModal();
+      });
+      sheetDoneBtn.addEventListener('click', () => mobileFilterSheet.close());
+      sheetResetBtn.addEventListener('click', () => {
+        state.filters = { status: 'all', priority: 'all', category: 'all', q: state.filters.q, sort: 'updated_desc' };
+        renderAll();
+      });
+
+      // Fallback light-dismiss for closedby="any" where not natively supported
+      if (!('closedBy' in HTMLDialogElement.prototype)) {
+        let pressedOutside = false;
+        const outside = (e, dlg) => {
+          const r = dlg.getBoundingClientRect();
+          return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+        };
+        mobileFilterSheet.addEventListener('pointerdown', (e) => { pressedOutside = outside(e, mobileFilterSheet); });
+        mobileFilterSheet.addEventListener('pointerup', (e) => {
+          if (pressedOutside && outside(e, mobileFilterSheet)) mobileFilterSheet.close();
+        });
+      }
+
+      // Mobile View Switcher (Board / Editor)
+      mobTabBoard.addEventListener('click', () => {
+        state.mobileView = 'board';
+        renderAll();
+      });
+      mobTabEditor.addEventListener('click', () => {
+        state.mobileView = 'editor';
+        renderAll();
+      });
+      mobileBackBtn.addEventListener('click', () => {
+        state.mobileView = 'board';
+        renderAll();
+      });
+
+      // Desktop Pane Resizer (Pointer + Keyboard Arrow Support)
+      function applyInspectorWidth(w) {
+        const clamped = Math.max(320, Math.min(580, Math.round(w)));
+        state.inspectorWidth = clamped;
+        appShell.style.setProperty('--inspector-width', `${clamped}px`);
+        paneResizer.setAttribute('aria-valuenow', String(clamped));
+      }
+
+      let isResizing = false;
+      let startX = 0;
+      let startWidth = 420;
+
+      paneResizer.addEventListener('pointerdown', (e) => {
+        if (state.devicePreview === 'unfolded' || window.innerWidth <= 1020) return;
+        isResizing = true;
+        startX = e.clientX;
+        startWidth = state.inspectorWidth;
+        paneResizer.classList.add('is-dragging');
+        paneResizer.setPointerCapture(e.pointerId);
+      });
+
+      paneResizer.addEventListener('pointermove', (e) => {
+        if (!isResizing) return;
+        const delta = startX - e.clientX;
+        applyInspectorWidth(startWidth + delta);
+      });
+
+      const stopResize = () => {
+        isResizing = false;
+        paneResizer.classList.remove('is-dragging');
+      };
+      paneResizer.addEventListener('pointerup', stopResize);
+      paneResizer.addEventListener('pointercancel', stopResize);
+
+      paneResizer.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          applyInspectorWidth(state.inspectorWidth + 24);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          applyInspectorWidth(state.inspectorWidth - 24);
+        }
+      });
+
+      // Desktop Keyboard Shortcuts (N = New, / = Search, ArrowUp/Down = Move Selection)
+      document.addEventListener('keydown', (e) => {
+        if (deleteDialog.open || mobileFilterSheet.open) return;
+        const active = document.activeElement;
+        const inInput = active && active.matches('input, textarea, select');
+        if (e.key === '/' && !inInput) {
+          e.preventDefault();
+          searchInput.focus();
+        } else if ((e.key === 'n' || e.key === 'N') && !inInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          e.preventDefault();
+          startCreateItem();
+        } else if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !inInput) {
+          const list = getFilteredItems();
+          if (!list.length) return;
+          const curIdx = list.findIndex((i) => i.id === state.selectedId);
+          const nextIdx = e.key === 'ArrowDown'
+            ? Math.min(list.length - 1, curIdx + 1)
+            : Math.max(0, curIdx - 1);
+          if (list[nextIdx]) {
+            e.preventDefault();
+            state.mode = 'edit';
+            state.selectedId = list[nextIdx].id;
+            renderAll();
+            loadEditorFromSelection();
+          }
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (state.devicePreview === 'auto') {
+          viewportReadout.textContent = `Auto · ${window.innerWidth}px`;
+        }
+      });
+
+      // Initial Boot
+      renderAll();
+      loadEditorFromSelection();
+    })();
+  </script>
+</body>
+</html>
